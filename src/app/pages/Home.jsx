@@ -10,98 +10,99 @@ export function Home() {
   return (
     <div className="pt-16">
       {/* Hero Section - Banner Size */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-gray-900 via-black to-slate-950 dark:from-black dark:via-gray-950 dark:to-black h-[500px] md:h-[600px] flex items-center">
-        <div className="absolute inset-0 opacity-30">
-          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1758519291531-e96279895745?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBidXNpbmVzcyUyMHRlY2hub2xvZ3l8ZW58MXx8fHwxNzY2NzQ4OTg5fDA&ixlib=rb-4.1.0&q=80&w=1080')] bg-cover bg-center bg-no-repeat"></div>
-          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-black/90"></div>
-        </div>
+<section className="relative overflow-hidden bg-gradient-to-br from-gray-900 via-black to-slate-950 dark:from-black dark:via-gray-950 dark:to-black h-[500px] md:h-[600px] flex items-center">
+  <div className="absolute inset-0 opacity-30">
+    <div className="absolute inset-0 bg-[url('/src/assets/imgh.png')] bg-cover bg-center bg-no-repeat"></div>
+    <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-black/40"></div>
+  </div>
 
-        {/* Animated Particles */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          {[...Array(15)].map((_, i) => (
-            <motion.div
-              key={i}
-              className="absolute w-2 h-2 bg-teal-400/30 rounded-full"
-              initial={{ 
-                x: typeof window !== 'undefined' ? Math.random() * window.innerWidth : 0,
-                y: typeof window !== 'undefined' ? Math.random() * 600 : 0,
-                scale: Math.random() * 0.5 + 0.5
-              }}
-              animate={{
-                y: typeof window !== 'undefined' ? [null, Math.random() * 600] : [0, 500],
-                x: typeof window !== 'undefined' ? [null, Math.random() * window.innerWidth] : [0, 500],
-                opacity: [0, 1, 0],
-              }}
-              transition={{
-                duration: Math.random() * 10 + 10,
-                repeat: Infinity,
-                ease: "linear"
-              }}
-            />
-          ))}
-        </div>
+  {/* Animated Particles */}
+  <div className="absolute inset-0 overflow-hidden pointer-events-none">
+    {[...Array(15)].map((_, i) => (
+      <motion.div
+        key={i}
+        className="absolute w-2 h-2 bg-teal-400/30 rounded-full"
+        initial={{ 
+          x: typeof window !== 'undefined' ? Math.random() * window.innerWidth : 0,
+          y: typeof window !== 'undefined' ? Math.random() * 600 : 0,
+          scale: Math.random() * 0.5 + 0.5
+        }}
+        animate={{
+          y: typeof window !== 'undefined' ? [null, Math.random() * 600] : [0, 500],
+          x: typeof window !== 'undefined' ? [null, Math.random() * window.innerWidth] : [0, 500],
+          opacity: [0, 1, 0],
+        }}
+        transition={{
+          duration: Math.random() * 10 + 10,
+          repeat: Infinity,
+          ease: "linear"
+        }}
+      />
+    ))}
+  </div>
 
-        {/* Floating Gradient Orbs */}
-        <motion.div
-          animate={{
-            scale: [1, 1.2, 1],
-            rotate: [0, 180, 360],
-          }}
-          transition={{
-            duration: 20,
-            repeat: Infinity,
-            ease: "linear"
-          }}
-          className="absolute top-10 left-5 w-80 h-80 bg-gradient-to-r from-teal-500/20 to-cyan-500/20 rounded-full blur-3xl"
-        />
-        <motion.div
-          animate={{
-            scale: [1, 1.3, 1],
-            rotate: [360, 180, 0],
-          }}
-          transition={{
-            duration: 25,
-            repeat: Infinity,
-            ease: "linear"
-          }}
-          className="absolute bottom-10 right-5 w-80 h-80 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-full blur-3xl"
-        />
+  {/* Floating Gradient Orbs */}
+  <motion.div
+    animate={{
+      scale: [1, 1.2, 1],
+      rotate: [0, 180, 360],
+    }}
+    transition={{
+      duration: 20,
+      repeat: Infinity,
+      ease: "linear"
+    }}
+    className="absolute top-10 left-5 w-80 h-80 bg-gradient-to-r from-teal-500/20 to-cyan-500/20 rounded-full blur-3xl"
+  />
+  <motion.div
+    animate={{
+      scale: [1, 1.3, 1],
+      rotate: [360, 180, 0],
+    }}
+    transition={{
+      duration: 25,
+      repeat: Infinity,
+      ease: "linear"
+    }}
+    className="absolute bottom-10 right-5 w-80 h-80 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-full blur-3xl"
+  />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-          <div className="flex items-center justify-center min-h-full">
-            {/* Text Content */}
-            <motion.div
-              style={{ opacity, scale }}
-              className="text-center max-w-4xl"
-            >
-              {/* Main Heading */}
-              <motion.h1
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                className="text-4xl md:text-6xl lg:text-7xl text-white mb-8"
-                style={{ fontWeight: 100, letterSpacing: '0.02em', lineHeight: '1.2' }}
-              >
-                Transforming Ideas Into{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-cyan-400 to-blue-400">
-                  Digital Reality
-                </span>
-              </motion.h1>
-              
-              {/* Description */}
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.5 }}
-                className="text-lg md:text-xl text-gray-300/90 max-w-2xl mx-auto"
-                style={{ fontWeight: 300, lineHeight: '1.6' }}
-              >
-                Empowering businesses with scalable, future-ready technology solutions
-              </motion.p>
-            </motion.div>
-          </div>
-        </div>
-      </section>
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+    <div className="flex items-center justify-center min-h-full">
+      {/* Text Content */}
+      <motion.div
+        style={{ opacity, scale }}
+        className="text-center max-w-4xl"
+      >
+        {/* Main Heading */}
+        <motion.h1
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="text-4xl md:text-6xl lg:text-7xl text-white mb-8"
+          style={{ fontWeight: 100, letterSpacing: '0.02em', lineHeight: '1.2' }}
+        >
+          Transforming Ideas Into{' '}
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-cyan-400 to-blue-400">
+            Digital Reality
+          </span>
+        </motion.h1>
+        
+        {/* Description */}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.5 }}
+          className="text-lg md:text-xl text-gray-300/90 max-w-2xl mx-auto"
+          style={{ fontWeight: 300, lineHeight: '1.6' }}
+        >
+          Empowering businesses with scalable, future-ready technology solutions
+        </motion.p>
+      </motion.div>
+    </div>
+  </div>
+</section>
+
 
       {/* Our Innovation Services */}
       <section id="services" className="py-8 bg-gray-50 dark:bg-gray-900 transition-colors duration-300 relative overflow-hidden">

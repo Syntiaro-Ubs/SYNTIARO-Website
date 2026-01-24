@@ -1,12 +1,14 @@
-import { Mail, Phone, MapPin, Linkedin, Instagram } from "lucide-react";
+import { Mail, Phone, Linkedin, Instagram } from "lucide-react";
 import { useState } from "react";
 
 export function Footer() {
   const [showFullText, setShowFullText] = useState(false);
-  
-  const fullText = "SYNTIARO is an innovation based IT services company, focused on driving business growth through technology. Our mission is to integrate technology seamlessly into business operations to boost efficiency and innovation. SYNTIARO is committed to empowering organizations with scalable, future-ready digital solutions.";
-  const truncatedText = "SYNTIARO is an innovation based IT services company, focused on driving business growth through technology. Our mission is to integrate technology seamlessly into business operations to boost efficiency and innovation.";
-  
+
+  const fullText =
+    "SYNTIARO is an innovation based IT services company, focused on driving business growth through technology. Our mission is to integrate technology seamlessly into business operations to boost efficiency and innovation. SYNTIARO is committed to empowering organizations with scalable, future-ready digital solutions.";
+  const truncatedText =
+    "SYNTIARO is an innovation based IT services company, focused on driving business growth through technology. Our mission is to integrate technology seamlessly into business operations to boost efficiency and innovation.";
+
   const services = [
     "Agriculture",
     "Education",
@@ -22,14 +24,14 @@ export function Footer() {
   ];
 
   const quickLinks = [
-    "Home",
-    "About Us",
-    "Product",
-    "Innovation",
-    "Services",
-    "Landing Page",
-    "Webmail",
-    "Hostingermail",
+    { name: "Home", href: "#" },
+    { name: "About Us", href: "#" },
+    { name: "Product", href: "#" },
+    { name: "Innovation", href: "#" },
+    { name: "Services", href: "#" },
+    { name: "Landing Page", href: "#" },
+    { name: "Hostingermail", href: "https://mail.hostinger.com/v2/auth/login?_user=hr@vedhaaiinfotech.com" },
+    { name: "Webmail", href: "https://sg2plzcpnl508788.prod.sin2.secureserver.net:2096/" },
   ];
 
   const legal = [
@@ -107,12 +109,14 @@ export function Footer() {
             </h4>
             <ul className="space-y-2">
               {quickLinks.map((link) => (
-                <li key={link}>
+                <li key={link.name}>
                   <a
-                    href="#"
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="text-gray-200 dark:text-gray-300 hover:text-teal-400 dark:hover:text-teal-500 transition-colors text-sm"
                   >
-                    {link}
+                    {link.name}
                   </a>
                 </li>
               ))}
@@ -164,13 +168,17 @@ export function Footer() {
               <h4 className="text-sm font-semibold mb-3 text-white">Follow Us</h4>
               <div className="flex gap-3">
                 <a
-                  href="#"
+                  href="https://www.linkedin.com/company/syntiaro"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-10 h-10 rounded bg-white hover:bg-gradient-to-br hover:from-teal-500 hover:to-cyan-500 flex items-center justify-center transition-all duration-300 border border-gray-200"
                 >
                   <Linkedin className="w-5 h-5 text-black" />
                 </a>
                 <a
-                  href="#"
+                  href="https://www.instagram.com/_syntiaro"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-10 h-10 rounded bg-white hover:bg-gradient-to-br hover:from-teal-500 hover:to-cyan-500 flex items-center justify-center transition-all duration-300 border border-gray-200"
                 >
                   <Instagram className="w-5 h-5 text-black" />

@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
-import heroBackgroundImg from "../../assets/85f003084870f37851384e4c9c60052c5872fe69.png";
+import heroBackgroundImg from "../../assets/imgi.png";
 import { Button } from "./ui/button";
 
 export function Hero() {
@@ -34,7 +34,7 @@ export function Hero() {
       <div className="absolute inset-0 overflow-hidden">
         {/* Main purple orb with complex animation */}
         <motion.div
-          className="absolute top-20 right-20 w-96 h-96 bg-purple-500/20 dark:bg-purple-500/10 rounded-full blur-3xl"
+          className="absolute top-20 right-20 w-96 h-96 bg-purple-400/20 dark:bg-purple-400/10 rounded-full blur-3xl"
           animate={{
             scale: [1, 1.2, 1.1, 1],
             opacity: [0.3, 0.5, 0.4, 0.3],

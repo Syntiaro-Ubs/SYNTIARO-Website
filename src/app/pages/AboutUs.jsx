@@ -1,5 +1,7 @@
 import { motion } from "motion/react";
 import { Target, Eye, Users, Lightbulb, Rocket, Award } from "lucide-react";
+import heroImg from '../../assets/imgj.png'; 
+import whoImg from '../../assets/whoimg.jpg';
 
 export function AboutUs() {
   const containerVariants = {
@@ -57,14 +59,16 @@ export function AboutUs() {
         className="relative pt-32 pb-16 overflow-hidden"
       >
         {/* Background Image with Overlay */}
-        <div className="absolute inset-0">
-          <img
-            src="https://images.unsplash.com/photo-1521386787102-15154d6bbca1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb3Jwb3JhdGUlMjB0ZWNobm9sb2d5JTIwYWJzdHJhY3R8ZW58MXx8fHwxNzY2ODExMDIwfDA&ixlib=rb-4.1.0&q=80&w=1080"
-            alt="Technology background"
-            className="w-full h-full object-cover scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-gray-900/90 via-slate-800/85 to-gray-950/90"></div>
-        </div>
+       <div className="absolute inset-0">
+  <img
+    src={heroImg}
+    alt="Hero Image"
+    fill
+    className="w-full h-fullobject-cover scale-105"
+  />
+  <div className="absolute inset-0 bg-gradient-to-br from-gray-700/90 via-slate-600/85 to-gray-850/90"></div>
+</div>
+
         
         {/* Animated gradient orbs */}
         <div className="absolute inset-0 opacity-20">
@@ -126,14 +130,16 @@ export function AboutUs() {
             <motion.div variants={itemVariants}>
               <div className="relative group">
                 <div className="absolute -inset-1 bg-gradient-to-r from-teal-500 to-cyan-500 rounded-3xl blur opacity-25 group-hover:opacity-40 transition duration-500"></div>
-                <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3]">
-                  <img
-                    src="https://images.unsplash.com/photo-1758518732175-5d608ba3abdf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBjb3Jwb3JhdGUlMjBidXNpbmVzcyUyMHRlYW18ZW58MXx8fHwxNzY3MDA2ODg3fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
-                    alt="Team collaboration"
-                    className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-teal-900/40 via-transparent to-transparent"></div>
-                </div>
+               <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3]">
+  <img
+    src={whoImg}
+    alt="Who We Are"
+    className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
+  />
+  <div className="absolute inset-0 bg-gradient-to-t from-teal-900/40 via-transparent to-transparent"></div>
+</div>
+
+
               </div>
             </motion.div>
 
