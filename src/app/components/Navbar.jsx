@@ -28,22 +28,25 @@ export function Navbar({ currentPage, setCurrentPage }) {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white dark:bg-gray-900 shadow-md overflow-x-hidden">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-white dark:bg-gray-900 shadow-md">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between">
+
           {/* Logo */}
           <div
-            className="cursor-pointer mr-1"
+            className="cursor-pointer"
             onClick={() => handleNavClick("home")}
           >
-            <h1 className="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-cyan-500 tracking-widest">
+            <h1
+              className="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-cyan-500"
+              style={{ letterSpacing: "0.1em" }}
+            >
               SYNTIARO
             </h1>
           </div>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-1">
+          {/* DESKTOP & TABLET NAV */}
+          <div className="hidden md:flex items-center gap-1 lg:gap-2">
             {navLinks.map((link) => (
               <div key={link.name} className="relative">
                 <button
@@ -52,7 +55,7 @@ export function Navbar({ currentPage, setCurrentPage }) {
                       ? setIsProductDropdownOpen(!isProductDropdownOpen)
                       : handleNavClick(link.page)
                   }
-                  className="px-4 py-2 rounded-lg font-medium flex items-center gap-1 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+                  className="px-3 py-2 rounded-lg font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center gap-1"
                 >
                   {link.name}
                   {link.hasDropdown && (
@@ -64,13 +67,14 @@ export function Navbar({ currentPage, setCurrentPage }) {
                   )}
                 </button>
 
+                {/* Dropdown */}
                 {link.hasDropdown && isProductDropdownOpen && (
-                  <div className="absolute left-0 mt-2 w-44 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg overflow-hidden">
+                  <div className="absolute left-0 mt-2 w-44 rounded-lg bg-white dark:bg-gray-800 shadow-lg border border-gray-200 dark:border-gray-700">
                     {productDropdownItems.map((item) => (
                       <button
                         key={item.name}
                         onClick={() => handleNavClick(item.page)}
-                        className="block w-full text-left px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition"
+                        className="w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
                       >
                         {item.name}
                       </button>
@@ -80,32 +84,39 @@ export function Navbar({ currentPage, setCurrentPage }) {
               </div>
             ))}
 
+            {/* Login */}
             <button
               onClick={() => handleNavClick("login")}
-              className="px-4 py-2 rounded-lg font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+              className="px-3 py-2 rounded-lg font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800"
             >
               Login
             </button>
 
-            <ThemeToggle />
+            {/* Theme Toggle (smaller & aligned) */}
+            <div className="ml-2 scale-90">
+              <ThemeToggle />
+            </div>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center">
+          {/* MOBILE ACTIONS */}
+          <div className="flex md:hidden items-center gap-2">
+            <div className="scale-90">
+              <ThemeToggle />
+            </div>
+
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="p-1.5 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
-              aria-label="Toggle menu"
+              className="p-2 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800"
             >
-              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* MOBILE MENU */}
       {isMenuOpen && (
-        <div className="md:hidden w-full overflow-x-hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700">
+        <div className="md:hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700">
           <div className="px-3 py-3 space-y-1">
             {navLinks.map((link) => (
               <div key={link.name}>
@@ -115,7 +126,7 @@ export function Navbar({ currentPage, setCurrentPage }) {
                       ? setIsProductDropdownOpen(!isProductDropdownOpen)
                       : handleNavClick(link.page)
                   }
-                  className="flex items-center justify-between w-full px-3 py-2 rounded-lg font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+                  className="w-full flex justify-between items-center px-3 py-2 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800"
                 >
                   {link.name}
                   {link.hasDropdown && (
@@ -133,7 +144,7 @@ export function Navbar({ currentPage, setCurrentPage }) {
                       <button
                         key={item.name}
                         onClick={() => handleNavClick(item.page)}
-                        className="block w-full text-left px-3 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+                        className="block w-full text-left px-3 py-2 rounded-lg text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800"
                       >
                         {item.name}
                       </button>
@@ -145,15 +156,10 @@ export function Navbar({ currentPage, setCurrentPage }) {
 
             <button
               onClick={() => handleNavClick("login")}
-              className="block w-full text-left px-3 py-2 rounded-lg font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+              className="w-full text-left px-3 py-2 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800"
             >
               Login
             </button>
-
-            {/* Theme Toggle inside mobile menu */}
-            <div className="px-3 py-2">
-              <ThemeToggle />
-            </div>
           </div>
         </div>
       )}
