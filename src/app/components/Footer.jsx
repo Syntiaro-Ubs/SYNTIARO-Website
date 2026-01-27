@@ -51,25 +51,39 @@ export function Footer() {
             <h3 className="text-2xl mb-4 font-bold text-white transition-colors duration-300">
               SYNTIARO
             </h3>
-            <p className="text-gray-200 dark:text-gray-300 mb-4 leading-relaxed transition-colors duration-300">
-              {showFullText ? fullText : truncatedText}
-              {!showFullText && (
-                <button
-                  className="ml-2 text-sm text-teal-400 dark:text-teal-500 hover:underline transition-colors duration-300"
-                  onClick={() => setShowFullText(true)}
-                >
-                  Read More
-                </button>
-              )}
-            </p>
-            {showFullText && (
-              <button
-                className="text-sm text-teal-400 dark:text-teal-500 hover:underline mb-4 transition-colors duration-300"
-                onClick={() => setShowFullText(false)}
-              >
-                Read Less
-              </button>
-            )}
+          <p className="text-gray-200 dark:text-gray-300 leading-relaxed transition-colors duration-300">
+  SYNTIARO is an innovation based IT services company, focused on driving business growth through technology. 
+  Our mission is to integrate technology seamlessly into business operations to boost
+  {!showFullText && (
+    <>
+      <br />
+      <span
+        onClick={() => setShowFullText(true)}
+        className="cursor-pointer text-sm text-teal-400 dark:text-teal-500 hover:underline"
+      >
+        Read More
+      </span>
+    </>
+  )}
+
+  {showFullText && (
+    <>
+      {" "}
+      efficiency and innovation. SYNTIARO is committed to empowering organizations with scalable, 
+      future-ready digital solutions.
+    </>
+  )}
+</p>
+
+{showFullText && (
+  <button
+    onClick={() => setShowFullText(false)}
+    className="mt-2 text-sm text-teal-400 dark:text-teal-500 hover:underline"
+  >
+    Read Less
+  </button>
+)}
+
             <p className="text-sm text-gray-300 dark:text-gray-400 mb-4 transition-colors duration-300">
               CIN: <span className="font-mono font-bold">U72900PN2022PTC207371</span>
             </p>

@@ -1,3 +1,4 @@
+
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 
@@ -16,7 +17,7 @@ export function LMSHero() {
           alt="LMS Banner"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-gray-900/90 via-black/80 to-slate-950/90 dark:from-black/95 dark:via-gray-950/90 dark:to-black/95"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-gray-600/90 via-black/40 to-slate-950/90 dark:from-black/40 dark:via-gray-950/90 dark:to-black/65"></div>
       </div>
 
       {/* Animated Background Elements */}

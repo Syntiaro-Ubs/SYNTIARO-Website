@@ -81,9 +81,7 @@ export function AboutUs() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="text-center"
           >
-            <h1 className="text-5xl md:text-7xl mb-6 font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-900 via-teal-700 to-cyan-600 dark:from-teal-400 dark:via-cyan-400 dark:to-blue-400">
-              SYNTIARO
-            </h1>
+            
             <h2 className="text-2xl md:text-4xl mb-6 font-semibold text-gray-800 dark:text-gray-100">
               Empowering Innovation Through Technology
             </h2>

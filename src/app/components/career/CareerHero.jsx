@@ -26,12 +26,21 @@ export function CareerHero() {
             ease: "easeInOut",
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-gray-900/85 via-black/75 to-slate-950/85 dark:from-black/90 dark:via-gray-950/85 dark:to-black/90" />
+
+        {/* REDUCED black overlay */}
+        <div
+          className="absolute inset-0 bg-gradient-to-br 
+          from-gray-900/55 
+          via-black/45 
+          to-slate-950/55 
+          dark:from-black/60 
+          dark:via-gray-950/50 
+          dark:to-black/60"
+        />
       </div>
 
-      {/* Animated background elements */}
+      {/* Animated background orbs */}
       <div className="absolute inset-0 overflow-hidden">
-        {/* Main purple orb with complex animation */}
         <motion.div
           className="absolute top-20 right-20 w-96 h-96 bg-purple-500/20 dark:bg-purple-500/10 rounded-full blur-3xl"
           animate={{
@@ -47,8 +56,7 @@ export function CareerHero() {
             ease: "easeInOut",
           }}
         />
-        
-        {/* Main teal orb with complex animation */}
+
         <motion.div
           className="absolute bottom-20 left-20 w-96 h-96 bg-teal-500/20 dark:bg-teal-500/10 rounded-full blur-3xl"
           animate={{
@@ -65,7 +73,6 @@ export function CareerHero() {
           }}
         />
 
-        {/* Additional cyan accent orb */}
         <motion.div
           className="absolute top-1/2 left-1/2 w-72 h-72 bg-cyan-500/15 dark:bg-cyan-500/8 rounded-full blur-3xl"
           animate={{
@@ -90,10 +97,17 @@ export function CareerHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <h1 className="text-4xl md:text-5xl text-white mb-3 font-['Poppins']" style={{ fontWeight: 100, letterSpacing: '0.02em' }}>
+          <h1
+            className="text-4xl md:text-5xl text-white mb-3 font-['Poppins']"
+            style={{ fontWeight: 100, letterSpacing: "0.02em" }}
+          >
             Careers at SYNTIARO
           </h1>
-          <p className="text-xl md:text-2xl text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-cyan-300 to-blue-300 mb-6 font-['Poppins']" style={{ fontWeight: 100, letterSpacing: '0.02em' }}>
+
+          <p
+            className="text-xl md:text-2xl text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-cyan-300 to-blue-300 mb-6 font-['Poppins']"
+            style={{ fontWeight: 100, letterSpacing: "0.02em" }}
+          >
             Be a part of innovation and excellence.
           </p>
 

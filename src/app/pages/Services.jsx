@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "motion/react";
+import servicesBg from "../../assets/services.jpg";
+
 import {
   Sprout,
   GraduationCap,
@@ -225,93 +227,62 @@ export function Services() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-black transition-colors duration-300 overflow-x-hidden">
-      {/* Hero Banner Section */}
-      <motion.section 
-        style={{ opacity, scale }}
-        className="relative h-[70vh] min-h-[500px] max-h-[700px] overflow-hidden"
+     {/* Hero Banner Section */}
+<motion.section 
+  style={{ opacity, scale }}
+  className="relative h-[70vh] min-h-[500px] max-h-[700px] overflow-hidden"
+>
+  {/* Background */}
+  <div className="absolute inset-0 overflow-hidden">
+    <div className="absolute inset-0">
+  <img
+    src={servicesBg}
+    alt="Services background"
+    className="w-full h-full object-cover"
+  />
+
+  {/* Black overlay */}
+  <div className="absolute inset-0 bg-black/60"></div>
+</div>
+
+
+    {/* Floating Orbs */}
+    <motion.div
+      className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-teal-500/20 rounded-full blur-3xl"
+      animate={{ x: [0, 100, 0], y: [0, -50, 0], scale: [1, 1.3, 1] }}
+      transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
+    />
+    <motion.div
+      className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-cyan-500/20 rounded-full blur-3xl"
+      animate={{ x: [0, -80, 0], y: [0, 50, 0], scale: [1, 1.2, 1] }}
+      transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+    />
+  </div>
+
+  {/* Content */}
+  <div className="relative z-10 h-full flex items-center">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        className="max-w-4xl"
       >
-        {/* Background with Image Overlay */}
-        <div className="absolute inset-0 overflow-hidden">
-          {/* Background Image */}
-          <div className="absolute inset-0">
-            <ImageWithFallback
-              src="https://images.unsplash.com/photo-1758556549027-879615701c61?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxidXNpbmVzcyUyMHNlcnZpY2VzJTIwdGVjaG5vbG9neXxlbnwxfHx8fDE3NjY5OTk0ODl8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
-              alt="Services background"
-              className="w-full h-full object-cover"
-            />
-            {/* Dark overlay */}
-            <div className="absolute inset-0 bg-black/70"></div>
-          </div>
+        <h1 className="text-5xl md:text-6xl lg:text-7xl mb-6 text-white font-['Poppins'] font-light">
+          Our Services
+        </h1>
 
-          {/* Floating Orbs */}
-          <motion.div
-            className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-teal-500/20 rounded-full blur-3xl"
-            animate={{
-              x: [0, 100, 0],
-              y: [0, -50, 0],
-              scale: [1, 1.3, 1],
-            }}
-            transition={{
-              duration: 20,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
-          <motion.div
-            className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-cyan-500/20 rounded-full blur-3xl"
-            animate={{
-              x: [0, -80, 0],
-              y: [0, 50, 0],
-              scale: [1, 1.2, 1],
-            }}
-            transition={{
-              duration: 15,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
-        </div>
+        <p className="text-lg md:text-xl text-gray-300 max-w-2xl leading-relaxed">
+          Transform your business with our comprehensive suite of cutting-edge solutions
+        </p>
+      </motion.div>
+    </div>
+  </div>
 
-        <div className="relative z-10 h-full flex items-center">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-            <div className="flex flex-col items-start justify-center">
-              {/* Main Content */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8 }}
-                className="max-w-4xl"
-              >
-                {/* Main Heading */}
-                <motion.h1 
-                  className="text-5xl md:text-6xl lg:text-7xl mb-6 font-['Poppins']"
-                  style={{ fontWeight: 100, letterSpacing: '0.02em' }}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2, duration: 0.8 }}
-                >
-                  <span className="block text-white mb-2">
-                    Our Services
-                  </span>
-                </motion.h1>
-                
-                {/* Description */}
-                <motion.p 
-                  className="text-lg md:text-xl text-gray-300 max-w-2xl leading-relaxed"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.4, duration: 0.8 }}
-                >
-                  Transform your business with our comprehensive suite of cutting-edge solutions
-                </motion.p>
-              </motion.div>
-            </div>
-          </div>
-        </div>
+  {/* Bottom Fade */}
+  <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-white dark:from-black to-transparent"></div>
+</motion.section>
 
-        {/* Bottom Fade */}
-        <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-white dark:from-black to-transparent"></div>
-      </motion.section>
 
       {/* Services Grid Navigation */}
       <section className="py-20 relative bg-white dark:bg-black">
@@ -738,7 +709,7 @@ export function Services() {
                           { name: "Quantum Network", gradient: "from-cyan-500 to-blue-600", initials: "QN" },
                           { name: "UBS Bill", gradient: "from-green-500 to-emerald-600", initials: "UB" },
                           { name: "AEROWING", gradient: "from-violet-500 to-purple-600", initials: "AW" },
-                          { name: "19 Career Hub Technology", gradient: "from-amber-500 to-orange-600", initials: "CHT" }
+                          { name: "Career Hub Technology", gradient: "from-amber-500 to-orange-600", initials: "CHT" }
                         ].map((client, index) => (
                           <div
                             key={`first-${client.name}-${index}`}
@@ -786,7 +757,7 @@ export function Services() {
                           { name: "Quantum Network", gradient: "from-cyan-500 to-blue-600", initials: "QN" },
                           { name: "UBS Bill", gradient: "from-green-500 to-emerald-600", initials: "UB" },
                           { name: "AEROWING", gradient: "from-violet-500 to-purple-600", initials: "AW" },
-                          { name: "19 Career Hub Technology", gradient: "from-amber-500 to-orange-600", initials: "CHT" }
+                          { name: "Career Hub Technology", gradient: "from-amber-500 to-orange-600", initials: "CHT" }
                         ].map((client, index) => (
                           <div
                             key={`second-${client.name}-${index}`}

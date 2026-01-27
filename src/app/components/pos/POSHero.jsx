@@ -16,7 +16,7 @@ export function POSHero() {
           alt="POS Banner"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-gray-900/90 via-black/80 to-slate-950/90 dark:from-black/95 dark:via-gray-950/90 dark:to-black/95"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-gray-900/90 via-black/55 to-slate-950/90 dark:from-black/55 dark:via-gray-950/90 dark:to-black/55"></div>
       </div>
 
       {/* Animated Background Elements */}

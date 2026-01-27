@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { CircleCheck } from "lucide-react";
+import posImage from "../../../assets/pos.png";
 
 export function POSBenefits() {
   const containerVariants = {
@@ -84,11 +85,13 @@ export function POSBenefits() {
             <div className="relative group">
               <div className="absolute -inset-1 bg-gradient-to-r from-teal-500 to-cyan-500 rounded-3xl blur opacity-25 group-hover:opacity-40 transition duration-500"></div>
               <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3]">
-                <img
-                  src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwb3MlMjBzeXN0ZW0lMjByZXRhaWx8ZW58MXx8fHwxNzM1MzA2MjY4fDA&ixlib=rb-4.1.0&q=80&w=1080"
-                  alt="POS System"
-                  className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
-                />
+              <img
+  src={posImage}
+  alt="POS System"
+  className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
+/>
+
+
                 <div className="absolute inset-0 bg-gradient-to-t from-teal-900/40 via-transparent to-transparent"></div>
               </div>
             </div>

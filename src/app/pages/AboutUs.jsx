@@ -90,9 +90,6 @@ export function AboutUs() {
               className="text-6xl md:text-7xl lg:text-8xl tracking-tight"
               style={{ fontWeight: 100, letterSpacing: '0.02em' }}
             >
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-cyan-200 to-slate-200">
-                SYNTIARO
-              </span>
             </motion.h1>
             
             <motion.h2 

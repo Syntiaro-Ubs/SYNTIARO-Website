@@ -27,15 +27,17 @@ export function Navbar({ currentPage, setCurrentPage }) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const isProductPageActive = currentPage === "product" || currentPage === "pos" || currentPage === "lms";
-
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white dark:bg-gray-900 shadow-lg transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-white dark:bg-gray-900 shadow-md overflow-x-hidden">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
+          
           {/* Logo */}
-          <div className="flex-shrink-0 cursor-pointer" onClick={() => handleNavClick("home")}>
-            <h1 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-cyan-500" style={{ letterSpacing: '0.1em' }}>
+          <div
+            className="cursor-pointer mr-1"
+            onClick={() => handleNavClick("home")}
+          >
+            <h1 className="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-cyan-500 tracking-widest">
               SYNTIARO
             </h1>
           </div>
@@ -45,31 +47,30 @@ export function Navbar({ currentPage, setCurrentPage }) {
             {navLinks.map((link) => (
               <div key={link.name} className="relative">
                 <button
-                  onClick={() => {
-                    if (link.hasDropdown) {
-                      setIsProductDropdownOpen(!isProductDropdownOpen);
-                    } else {
-                      handleNavClick(link.page);
-                    }
-                  }}
-                  className="px-4 py-2 rounded-lg transition-all duration-300 font-medium flex items-center gap-1 text-gray-700 dark:text-gray-200"
+                  onClick={() =>
+                    link.hasDropdown
+                      ? setIsProductDropdownOpen(!isProductDropdownOpen)
+                      : handleNavClick(link.page)
+                  }
+                  className="px-4 py-2 rounded-lg font-medium flex items-center gap-1 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
                 >
                   {link.name}
                   {link.hasDropdown && (
                     <ChevronDown
-                      className={`w-4 h-4 transition-transform duration-300 ${
+                      className={`w-4 h-4 transition-transform ${
                         isProductDropdownOpen ? "rotate-180" : ""
                       }`}
                     />
                   )}
                 </button>
+
                 {link.hasDropdown && isProductDropdownOpen && (
-                  <div className="absolute left-0 mt-2 w-48 bg-white dark:bg-gray-800 shadow-xl rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+                  <div className="absolute left-0 mt-2 w-44 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg overflow-hidden">
                     {productDropdownItems.map((item) => (
                       <button
                         key={item.name}
                         onClick={() => handleNavClick(item.page)}
-                        className="block w-full text-left px-4 py-3 transition-all duration-300 font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                        className="block w-full text-left px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition"
                       >
                         {item.name}
                       </button>
@@ -78,66 +79,61 @@ export function Navbar({ currentPage, setCurrentPage }) {
                 )}
               </div>
             ))}
+
             <button
               onClick={() => handleNavClick("login")}
-              className="px-4 py-2 rounded-lg transition-all duration-300 font-medium text-gray-700 dark:text-gray-200"
-              aria-label="Login"
+              className="px-4 py-2 rounded-lg font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
             >
               Login
             </button>
+
             <ThemeToggle />
           </div>
 
-          {/* Mobile menu button */}
-          <div className="md:hidden flex items-center gap-2">
-            <ThemeToggle />
+          {/* Mobile Menu Button */}
+          <div className="md:hidden flex items-center">
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="inline-flex items-center justify-center p-2 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-300"
+              className="p-1.5 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
               aria-label="Toggle menu"
             >
-              {isMenuOpen ? (
-                <X className="h-6 w-6" />
-              ) : (
-                <Menu className="h-6 w-6" />
-              )}
+              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile menu */}
+      {/* Mobile Menu */}
       {isMenuOpen && (
-        <div className="md:hidden border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 transition-colors duration-300">
-          <div className="px-2 pt-2 pb-3 space-y-1">
+        <div className="md:hidden w-full overflow-x-hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700">
+          <div className="px-3 py-3 space-y-1">
             {navLinks.map((link) => (
               <div key={link.name}>
                 <button
-                  onClick={() => {
-                    if (link.hasDropdown) {
-                      setIsProductDropdownOpen(!isProductDropdownOpen);
-                    } else {
-                      handleNavClick(link.page);
-                    }
-                  }}
-                  className="flex items-center justify-between w-full text-left px-3 py-2 rounded-lg transition-all duration-300 font-medium text-gray-700 dark:text-gray-200"
+                  onClick={() =>
+                    link.hasDropdown
+                      ? setIsProductDropdownOpen(!isProductDropdownOpen)
+                      : handleNavClick(link.page)
+                  }
+                  className="flex items-center justify-between w-full px-3 py-2 rounded-lg font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
                 >
                   {link.name}
                   {link.hasDropdown && (
                     <ChevronDown
-                      className={`w-4 h-4 transition-transform duration-300 ${
+                      className={`w-4 h-4 transition-transform ${
                         isProductDropdownOpen ? "rotate-180" : ""
                       }`}
                     />
                   )}
                 </button>
+
                 {link.hasDropdown && isProductDropdownOpen && (
                   <div className="ml-4 mt-1 space-y-1">
                     {productDropdownItems.map((item) => (
                       <button
                         key={item.name}
                         onClick={() => handleNavClick(item.page)}
-                        className="block w-full text-left px-3 py-2 rounded-lg transition-all duration-300 font-medium text-gray-700 dark:text-gray-200"
+                        className="block w-full text-left px-3 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
                       >
                         {item.name}
                       </button>
@@ -146,13 +142,18 @@ export function Navbar({ currentPage, setCurrentPage }) {
                 )}
               </div>
             ))}
+
             <button
               onClick={() => handleNavClick("login")}
-              className="block w-full text-left px-3 py-2 rounded-lg transition-all duration-300 font-medium text-gray-700 dark:text-gray-200"
-              aria-label="Login"
+              className="block w-full text-left px-3 py-2 rounded-lg font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
             >
               Login
             </button>
+
+            {/* Theme Toggle inside mobile menu */}
+            <div className="px-3 py-2">
+              <ThemeToggle />
+            </div>
           </div>
         </div>
       )}
