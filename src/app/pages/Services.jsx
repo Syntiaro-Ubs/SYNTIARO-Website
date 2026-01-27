@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "motion/react";
 import servicesBg from "../../assets/services.jpg";
+import SEO from "../components/SEO";
 
 import {
   Sprout,
@@ -21,14 +22,13 @@ import {
 } from "lucide-react";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 
-
-
 const services = [
   {
     id: "agriculture",
     icon: Sprout,
     title: "Agriculture",
-    tagline: "Agriculture is the backbone of our civilization, combining tradition with innovation to feed the world.",
+    tagline:
+      "Agriculture is the backbone of our civilization, combining tradition with innovation to feed the world.",
     features: [
       "Crop Production: advanced techniques for wheat, rice, pulses, fruits, and vegetables",
       "Animal Husbandry: integrated systems for dairy, poultry, and fisheries",
@@ -37,16 +37,19 @@ const services = [
       "Agricultural Marketplaces: platforms connecting farmers to buyers directly",
       "Drone & Satellite Monitoring: field health, pest control, and yield analysis",
     ],
-    summary: "We empower the agri-sector with smart technologies, data-driven insights, and direct-to-market platforms to maximize productivity and sustainability.",
+    summary:
+      "We empower the agri-sector with smart technologies, data-driven insights, and direct-to-market platforms to maximize productivity and sustainability.",
     gradient: "from-green-500 to-emerald-500",
     color: "green",
-    image: "https://images.unsplash.com/photo-1688677825986-4ffb926bafc9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhZ3JpY3VsdHVyZSUyMGZhcm1pbmclMjB0ZWNobm9sb2d5fGVufDF8fHx8MTc2NjgyNjU0OHww&ixlib=rb-4.1.0&q=80&w=1080",
+    image:
+      "https://images.unsplash.com/photo-1688677825986-4ffb926bafc9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhZ3JpY3VsdHVyZSUyMGZhcm1pbmclMjB0ZWNobm9sb2d5fGVufDF8fHx8MTc2NjgyNjU0OHww&ixlib=rb-4.1.0&q=80&w=1080",
   },
   {
     id: "education",
     icon: GraduationCap,
     title: "Education",
-    tagline: "Revolutionize learning with digital tools that make education inclusive, engaging, and effective.",
+    tagline:
+      "Revolutionize learning with digital tools that make education inclusive, engaging, and effective.",
     features: [
       "Learning Management Systems (LMS) with real-time tracking and reporting",
       "Virtual Classrooms: live classes, breakout rooms, and interactive whiteboards",
@@ -55,16 +58,19 @@ const services = [
       "Mobile Learning Apps: on-the-go access with offline support",
       "Parental Dashboards & Analytics: insights into student performance and progress",
     ],
-    summary: "We build future-ready EdTech platforms that enable teachers to teach better and learners to thrive anywhere, anytime.",
+    summary:
+      "We build future-ready EdTech platforms that enable teachers to teach better and learners to thrive anywhere, anytime.",
     gradient: "from-blue-500 to-indigo-500",
     color: "blue",
-    image: "https://images.unsplash.com/photo-1565688695721-2b6f5a880a15?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxvbmxpbmUlMjBlZHVjYXRpb24lMjBsZWFybmluZ3xlbnwxfHx8fDE3NjY3NTk0MzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    image:
+      "https://images.unsplash.com/photo-1565688695721-2b6f5a880a15?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxvbmxpbmUlMjBlZHVjYXRpb24lMjBsZWFybmluZ3xlbnwxfHx8fDE3NjY3NTk0MzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
   },
   {
     id: "healthcare",
     icon: Heart,
     title: "Health Care",
-    tagline: "Modern healthcare demands secure, scalable, and intelligent digital platforms.",
+    tagline:
+      "Modern healthcare demands secure, scalable, and intelligent digital platforms.",
     features: [
       "Telemedicine & Remote Consultations: high-definition video and integrated diagnostics",
       "Electronic Health Records (EHR): centralized patient data with role-based access",
@@ -73,16 +79,19 @@ const services = [
       "Appointment Scheduling & Insurance Claim Portals",
       "HIPAA & GDPR Compliance: secure handling of patient data",
     ],
-    summary: "From clinics to enterprise hospitals, we digitize care delivery with scalable, secure, and intelligent systems for better outcomes.",
+    summary:
+      "From clinics to enterprise hospitals, we digitize care delivery with scalable, secure, and intelligent systems for better outcomes.",
     gradient: "from-red-500 to-pink-500",
     color: "red",
-    image: "https://images.unsplash.com/photo-1758691462848-ba1e929da259?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoZWFsdGhjYXJlJTIwbWVkaWNhbCUyMHRlY2hub2xvZ3l8ZW58MXx8fHwxNzY2ODI1MDAxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+    image:
+      "https://images.unsplash.com/photo-1758691462848-ba1e929da259?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoZWFsdGhjYXJlJTIwbWVkaWNhbCUyMHRlY2hub2xvZ3l8ZW58MXx8fHwxNzY2ODI1MDAxfDA&ixlib=rb-4.1.0&q=80&w=1080",
   },
   {
     id: "banking",
     icon: Building2,
     title: "Banking",
-    tagline: "Drive innovation in financial services with secure, seamless, and customer-first digital banking.",
+    tagline:
+      "Drive innovation in financial services with secure, seamless, and customer-first digital banking.",
     features: [
       "Mobile & Internet Banking: intuitive interfaces with multi-factor authentication",
       "UPI, Wallets, and Digital Payments Integration",
@@ -91,16 +100,19 @@ const services = [
       "Chatbots & Virtual Assistants for Banking Support",
       "RegTech & Compliance Automation",
     ],
-    summary: "We enable banks and fintechs to launch fast, stay secure, and serve digitally-savvy customers with confidence.",
+    summary:
+      "We enable banks and fintechs to launch fast, stay secure, and serve digitally-savvy customers with confidence.",
     gradient: "from-yellow-500 to-orange-500",
     color: "yellow",
-    image: "https://images.unsplash.com/photo-1665656653092-684fdd316aca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkaWdpdGFsJTIwYmFua2luZyUyMGZpbmFuY2V8ZW58MXx8fHwxNzY2ODI2NTQ5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+    image:
+      "https://images.unsplash.com/photo-1665656653092-684fdd316aca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkaWdpdGFsJTIwYmFua2luZyUyMGZpbmFuY2V8ZW58MXx8fHwxNzY2ODI2NTQ5fDA&ixlib=rb-4.1.0&q=80&w=1080",
   },
   {
     id: "hrms",
     icon: Users,
     title: "HRMS",
-    tagline: "Manage people smarter with our AI-powered, cloud-based HR solutions.",
+    tagline:
+      "Manage people smarter with our AI-powered, cloud-based HR solutions.",
     features: [
       "Employee Onboarding: digital forms, verifications, and orientation workflows",
       "Time & Attendance: biometric and GPS-based tracking",
@@ -109,16 +121,19 @@ const services = [
       "Performance Reviews: 360-degree feedback and KPI analytics",
       "Remote Work Enablement: productivity tracking and virtual HR desks",
     ],
-    summary: "Our HRMS reduces admin burden, boosts engagement, and empowers data-driven people decisions.",
+    summary:
+      "Our HRMS reduces admin burden, boosts engagement, and empowers data-driven people decisions.",
     gradient: "from-purple-500 to-violet-500",
     color: "purple",
-    image: "https://images.unsplash.com/photo-1746801489379-90c8ae003943?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxodW1hbiUyMHJlc291cmNlcyUyMG1hbmFnZW1lbnR8ZW58MXx8fHwxNzY2ODI2NTUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+    image:
+      "https://images.unsplash.com/photo-1746801489379-90c8ae003943?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxodW1hbiUyMHJlc291cmNlcyUyMG1hbmFnZW1lbnR8ZW58MXx8fHwxNzY2ODI2NTUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
   },
   {
     id: "crm",
     icon: Target,
     title: "CRM",
-    tagline: "Turn leads into loyal customers with our feature-rich CRM platforms.",
+    tagline:
+      "Turn leads into loyal customers with our feature-rich CRM platforms.",
     features: [
       "Sales Automation: lead tracking, scoring, and conversion funnels",
       "Omnichannel Communication: email, SMS, WhatsApp, and social messaging",
@@ -127,16 +142,19 @@ const services = [
       "Customer Service Portals: ticketing and live chat integrations",
       "Third-Party Integrations: connect with ERP, payment gateways, and more",
     ],
-    summary: "Build meaningful relationships and grow faster with data-backed, action-oriented CRM systems.",
+    summary:
+      "Build meaningful relationships and grow faster with data-backed, action-oriented CRM systems.",
     gradient: "from-teal-500 to-cyan-500",
     color: "teal",
-    image: "https://images.unsplash.com/photo-1556155092-490a1ba16284?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjdXN0b21lciUyMHJlbGF0aW9uc2hpcCUyMG1hbmFnZW1lbnR8ZW58MXx8fHwxNzY2NzY1MDQ3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+    image:
+      "https://images.unsplash.com/photo-1556155092-490a1ba16284?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjdXN0b21lciUyMHJlbGF0aW9uc2hpcCUyMG1hbmFnZW1lbnR8ZW58MXx8fHwxNzY2NzY1MDQ3fDA&ixlib=rb-4.1.0&q=80&w=1080",
   },
   {
     id: "dropshipping",
     icon: ShoppingCart,
     title: "Drop Shipping",
-    tagline: "Start your online business with zero inventory and complete automation.",
+    tagline:
+      "Start your online business with zero inventory and complete automation.",
     features: [
       "Multi-Vendor Marketplace: manage unlimited vendors and product listings",
       "Automated Order Fulfillment: real-time stock sync and logistics tracking",
@@ -145,16 +163,19 @@ const services = [
       "Custom Storefronts: SEO-optimized and mobile-responsive themes",
       "Analytics Dashboard: monitor sales, returns, and profit margins",
     ],
-    summary: "We simplify your eCommerce journey with powerful drop shipping tools that grow with your business.",
+    summary:
+      "We simplify your eCommerce journey with powerful drop shipping tools that grow with your business.",
     gradient: "from-orange-500 to-red-500",
     color: "orange",
-    image: "https://images.unsplash.com/photo-1656543802898-41c8c46683a7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlY29tbWVyY2UlMjBzaGlwcGluZyUyMGJ1c2luZXNzfGVufDF8fHx8MTc2NjgyNjU1MHww&ixlib=rb-4.1.0&q=80&w=1080",
+    image:
+      "https://images.unsplash.com/photo-1656543802898-41c8c46683a7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlY29tbWVyY2UlMjBzaGlwcGluZyUyMGJ1c2luZXNzfGVufDF8fHx8MTc2NjgyNjU1MHww&ixlib=rb-4.1.0&q=80&w=1080",
   },
   {
     id: "itconsulting",
     icon: Lightbulb,
     title: "IT Consulting",
-    tagline: "Drive growth with expert-led digital transformation and IT strategy.",
+    tagline:
+      "Drive growth with expert-led digital transformation and IT strategy.",
     features: [
       "Technology Assessment & Gap Analysis",
       "IT Infrastructure Design: on-premise, hybrid, or cloud-native",
@@ -163,16 +184,19 @@ const services = [
       "Enterprise Architecture & Data Governance",
       "Custom Software Advisory & Vendor Evaluation",
     ],
-    summary: "From startups to enterprises, we architect IT strategies that unlock scale, speed, and security.",
+    summary:
+      "From startups to enterprises, we architect IT strategies that unlock scale, speed, and security.",
     gradient: "from-amber-500 to-yellow-500",
     color: "amber",
-    image: "https://images.unsplash.com/photo-1758691736084-4ef3e6f6a2cf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb25zdWx0aW5nJTIwYnVzaW5lc3MlMjBzdHJhdGVneXxlbnwxfHx8fDE3NjY4MjY1NTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    image:
+      "https://images.unsplash.com/photo-1758691736084-4ef3e6f6a2cf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb25zdWx0aW5nJTIwYnVzaW5lc3MlMjBzdHJhdGVneXxlbnwxfHx8fDE3NjY4MjY1NTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
   },
   {
     id: "desktopsupport",
     icon: Monitor,
     title: "Desktop Support",
-    tagline: "Reliable, responsive desktop support that keeps your workforce productive.",
+    tagline:
+      "Reliable, responsive desktop support that keeps your workforce productive.",
     features: [
       "Software Installations, Updates & Licensing",
       "Remote & Onsite Troubleshooting",
@@ -181,16 +205,19 @@ const services = [
       "Data Recovery & Backup Solutions",
       "Hardware Diagnostics & Repair Coordination",
     ],
-    summary: "We provide proactive IT support that prevents issues and keeps your systems running smoothly 24/7.",
+    summary:
+      "We provide proactive IT support that prevents issues and keeps your systems running smoothly 24/7.",
     gradient: "from-slate-500 to-gray-500",
     color: "slate",
-    image: "https://images.unsplash.com/photo-1737702766740-1619b99f4b5d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb21wdXRlciUyMHN1cHBvcnQlMjB0ZWNobm9sb2d5fGVufDF8fHx8MTc2NjgyNjU1MXww&ixlib=rb-4.1.0&q=80&w=1080",
+    image:
+      "https://images.unsplash.com/photo-1737702766740-1619b99f4b5d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb21wdXRlciUyMHN1cHBvcnQlMjB0ZWNobm9sb2d5fGVufDF8fHx8MTc2NjgyNjU1MXww&ixlib=rb-4.1.0&q=80&w=1080",
   },
   {
     id: "cloudservices",
     icon: Cloud,
     title: "Cloud Services",
-    tagline: "Future-proof your business with powerful, secure, and cost-efficient cloud solutions.",
+    tagline:
+      "Future-proof your business with powerful, secure, and cost-efficient cloud solutions.",
     features: [
       "Cloud Infrastructure Setup: AWS, Azure, GCP",
       "Cloud Migration Services: legacy to cloud, zero data loss",
@@ -199,10 +226,12 @@ const services = [
       "Data Backup, Archiving & Disaster Recovery Planning",
       "Cloud Cost Optimization & Billing Automation",
     ],
-    summary: "Harness the full potential of cloud with optimized architectures, minimal downtime, and predictable costs.",
+    summary:
+      "Harness the full potential of cloud with optimized architectures, minimal downtime, and predictable costs.",
     gradient: "from-sky-500 to-blue-500",
     color: "sky",
-    image: "https://images.unsplash.com/photo-1506399558188-acca6f8cbf41?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjbG91ZCUyMGNvbXB1dGluZyUyMHNlcnZlcnN8ZW58MXx8fHwxNzY2NzYxOTg4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+    image:
+      "https://images.unsplash.com/photo-1506399558188-acca6f8cbf41?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjbG91ZCUyMGNvbXB1dGluZyUyMHNlcnZlcnN8ZW58MXx8fHwxNzY2NzYxOTg4fDA&ixlib=rb-4.1.0&q=80&w=1080",
   },
 ];
 
@@ -218,581 +247,691 @@ export function Services() {
     setHasUserInteracted(true);
     // Small delay to ensure state updates before scrolling
     setTimeout(() => {
-      const keyFeaturesSection = document.getElementById('key-features');
+      const keyFeaturesSection = document.getElementById("key-features");
       if (keyFeaturesSection) {
-        keyFeaturesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        keyFeaturesSection.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
       }
     }, 100);
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-black transition-colors duration-300 overflow-x-hidden">
-     {/* Hero Banner Section */}
-<motion.section 
-  style={{ opacity, scale }}
-  className="relative h-[70vh] min-h-[500px] max-h-[700px] overflow-hidden"
->
-  {/* Background */}
-  <div className="absolute inset-0 overflow-hidden">
-    <div className="absolute inset-0">
-  <img
-    src={servicesBg}
-    alt="Services background"
-    className="w-full h-full object-cover"
-  />
+    <>
+      <SEO
+        title="Our Services - SYNTIARO"
+        description="Discover SYNTIARO's comprehensive range of technology services including software development, digital transformation, LMS, POS systems, and innovative solutions for your business."
+      />
+      <div className="min-h-screen bg-white dark:bg-black transition-colors duration-300 overflow-x-hidden">
+        {/* Hero Banner Section */}
+        <motion.section
+          style={{ opacity, scale }}
+          className="relative h-[70vh] min-h-[500px] max-h-[700px] overflow-hidden"
+        >
+          {/* Background */}
+          <div className="absolute inset-0 overflow-hidden">
+            <div className="absolute inset-0">
+              <img
+                src={servicesBg}
+                alt="Services background"
+                className="w-full h-full object-cover"
+              />
 
-  {/* Black overlay */}
-  <div className="absolute inset-0 bg-black/60"></div>
-</div>
-
-
-    {/* Floating Orbs */}
-    <motion.div
-      className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-teal-500/20 rounded-full blur-3xl"
-      animate={{ x: [0, 100, 0], y: [0, -50, 0], scale: [1, 1.3, 1] }}
-      transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-    />
-    <motion.div
-      className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-cyan-500/20 rounded-full blur-3xl"
-      animate={{ x: [0, -80, 0], y: [0, 50, 0], scale: [1, 1.2, 1] }}
-      transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-    />
-  </div>
-
-  {/* Content */}
-  <div className="relative z-10 h-full flex items-center">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        className="max-w-4xl"
-      >
-        <h1 className="text-5xl md:text-6xl lg:text-7xl mb-6 text-white font-['Poppins'] font-light">
-          Our Services
-        </h1>
-
-        <p className="text-lg md:text-xl text-gray-300 max-w-2xl leading-relaxed">
-          Transform your business with our comprehensive suite of cutting-edge solutions
-        </p>
-      </motion.div>
-    </div>
-  </div>
-
-  {/* Bottom Fade */}
-  <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-white dark:from-black to-transparent"></div>
-</motion.section>
-
-
-      {/* Services Grid Navigation */}
-      <section className="py-20 relative bg-white dark:bg-black">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
-            <div className="inline-block mb-4">
-              <span className="text-sm font-medium text-teal-600 dark:text-teal-400 tracking-wider uppercase">
-                Our Expertise
-              </span>
+              {/* Black overlay */}
+              <div className="absolute inset-0 bg-black/60"></div>
             </div>
-            <h2 className="text-4xl md:text-5xl text-gray-900 dark:text-white mb-4 font-['Poppins'] font-medium">
-              Explore Our Solutions
-            </h2>
-            <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              Select any service to discover comprehensive features and industry-leading capabilities
-            </p>
-          </motion.div>
 
-          {/* Services Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
-            {services.map((service, idx) => {
-              const Icon = service.icon;
-              const isActive = hasUserInteracted && selectedService?.id === service.id;
-              return (
-                <motion.button
-                  key={service.id}
-                  onClick={() => handleServiceSelect(service)}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.08, duration: 0.5 }}
-                  whileHover={{ y: -8 }}
-                  className="group relative text-left"
-                >
-                  <div className={`relative h-full p-6 rounded-2xl transition-all duration-500 ${
-                    isActive
-                      ? 'bg-gradient-to-br from-teal-500 to-cyan-500 shadow-2xl shadow-teal-500/20'
-                      : "bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800 shadow-lg hover:shadow-xl"
-                  } border-2 ${
-                    isActive
-                      ? "border-transparent"
-                      : "border-gray-100 dark:border-gray-800 hover:border-teal-500/30 dark:hover:border-teal-400/30"
-                  }`}>
-                    
-                    {/* Active Pulse Effect */}
-                    {isActive && (
-                      <motion.div
-                        className="absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-teal-400 to-cyan-400 opacity-75 blur"
-                        animate={{ opacity: [0.5, 0.8, 0.5] }}
-                        transition={{ duration: 2, repeat: Infinity }}
-                      />
-                    )}
-                    
-                    <div className="relative">
-                      {/* Icon */}
-                      <div className={`w-16 h-16 mb-4 rounded-xl ${
-                        isActive 
-                          ? "bg-white/20 backdrop-blur-sm" 
-                          : `bg-gradient-to-br ${service.gradient}`
-                      } flex items-center justify-center transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-500`}>
-                        <Icon className="w-8 h-8 text-white" />
-                      </div>
+            {/* Floating Orbs */}
+            <motion.div
+              className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-teal-500/20 rounded-full blur-3xl"
+              animate={{ x: [0, 100, 0], y: [0, -50, 0], scale: [1, 1.3, 1] }}
+              transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <motion.div
+              className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-cyan-500/20 rounded-full blur-3xl"
+              animate={{ x: [0, -80, 0], y: [0, 50, 0], scale: [1, 1.2, 1] }}
+              transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+            />
+          </div>
 
-                      {/* Title */}
-                      <h3 className={`text-lg font-medium mb-2 ${
-                        isActive ? "text-white" : "text-gray-900 dark:text-white"
-                      }`}>
-                        {service.title}
-                      </h3>
+          {/* Content */}
+          <div className="relative z-10 h-full flex items-center">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8 }}
+                className="max-w-4xl"
+              >
+                <h1 className="text-5xl md:text-6xl lg:text-7xl mb-6 text-white font-['Poppins'] font-light">
+                  Our Services
+                </h1>
 
-                      {/* Feature Count */}
-                      <div className={`flex items-center gap-2 text-sm ${
-                        isActive ? "text-white/80" : "text-gray-500 dark:text-gray-400"
-                      }`}>
-                        <Check className="w-4 h-4" />
-                        <span>{service.features.length} Features</span>
-                      </div>
+                <p className="text-lg md:text-xl text-gray-300 max-w-2xl leading-relaxed">
+                  Transform your business with our comprehensive suite of
+                  cutting-edge solutions
+                </p>
+              </motion.div>
+            </div>
+          </div>
 
-                      {/* Active Indicator */}
+          {/* Bottom Fade */}
+          <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-white dark:from-black to-transparent"></div>
+        </motion.section>
+
+        {/* Services Grid Navigation */}
+        <section className="py-20 relative bg-white dark:bg-black">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="text-center mb-16"
+            >
+              <div className="inline-block mb-4">
+                <span className="text-sm font-medium text-teal-600 dark:text-teal-400 tracking-wider uppercase">
+                  Our Expertise
+                </span>
+              </div>
+              <h2 className="text-4xl md:text-5xl text-gray-900 dark:text-white mb-4 font-['Poppins'] font-medium">
+                Explore Our Solutions
+              </h2>
+              <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                Select any service to discover comprehensive features and
+                industry-leading capabilities
+              </p>
+            </motion.div>
+
+            {/* Services Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+              {services.map((service, idx) => {
+                const Icon = service.icon;
+                const isActive =
+                  hasUserInteracted && selectedService?.id === service.id;
+                return (
+                  <motion.button
+                    key={service.id}
+                    onClick={() => handleServiceSelect(service)}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: idx * 0.08, duration: 0.5 }}
+                    whileHover={{ y: -8 }}
+                    className="group relative text-left"
+                  >
+                    <div
+                      className={`relative h-full p-6 rounded-2xl transition-all duration-500 ${
+                        isActive
+                          ? "bg-gradient-to-br from-teal-500 to-cyan-500 shadow-2xl shadow-teal-500/20"
+                          : "bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800 shadow-lg hover:shadow-xl"
+                      } border-2 ${
+                        isActive
+                          ? "border-transparent"
+                          : "border-gray-100 dark:border-gray-800 hover:border-teal-500/30 dark:hover:border-teal-400/30"
+                      }`}
+                    >
+                      {/* Active Pulse Effect */}
                       {isActive && (
                         <motion.div
-                          initial={{ scale: 0 }}
-                          animate={{ scale: 1 }}
-                          className="absolute -top-2 -right-2 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-lg"
+                          className="absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-teal-400 to-cyan-400 opacity-75 blur"
+                          animate={{ opacity: [0.5, 0.8, 0.5] }}
+                          transition={{ duration: 2, repeat: Infinity }}
+                        />
+                      )}
+
+                      <div className="relative">
+                        {/* Icon */}
+                        <div
+                          className={`w-16 h-16 mb-4 rounded-xl ${
+                            isActive
+                              ? "bg-white/20 backdrop-blur-sm"
+                              : `bg-gradient-to-br ${service.gradient}`
+                          } flex items-center justify-center transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-500`}
                         >
-                          <Sparkles className="w-5 h-5 text-teal-600" />
-                        </motion.div>
-                      )}
+                          <Icon className="w-8 h-8 text-white" />
+                        </div>
 
-                      {/* Hover Gradient */}
-                      {!isActive && (
-                        <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-500 opacity-0 group-hover:opacity-5 transition-opacity duration-500"></div>
-                      )}
+                        {/* Title */}
+                        <h3
+                          className={`text-lg font-medium mb-2 ${
+                            isActive
+                              ? "text-white"
+                              : "text-gray-900 dark:text-white"
+                          }`}
+                        >
+                          {service.title}
+                        </h3>
+
+                        {/* Feature Count */}
+                        <div
+                          className={`flex items-center gap-2 text-sm ${
+                            isActive
+                              ? "text-white/80"
+                              : "text-gray-500 dark:text-gray-400"
+                          }`}
+                        >
+                          <Check className="w-4 h-4" />
+                          <span>{service.features.length} Features</span>
+                        </div>
+
+                        {/* Active Indicator */}
+                        {isActive && (
+                          <motion.div
+                            initial={{ scale: 0 }}
+                            animate={{ scale: 1 }}
+                            className="absolute -top-2 -right-2 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-lg"
+                          >
+                            <Sparkles className="w-5 h-5 text-teal-600" />
+                          </motion.div>
+                        )}
+
+                        {/* Hover Gradient */}
+                        {!isActive && (
+                          <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-500 opacity-0 group-hover:opacity-5 transition-opacity duration-500"></div>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                </motion.button>
-              );
-            })}
+                  </motion.button>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Service Details */}
-      <section className="py-24 relative bg-gradient-to-b from-gray-50 to-white dark:from-gray-900/50 dark:to-black">
-        {/* Decorative Background */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-1/4 -left-48 w-96 h-96 bg-teal-500/5 dark:bg-teal-500/10 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-1/4 -right-48 w-96 h-96 bg-cyan-500/5 dark:bg-cyan-500/10 rounded-full blur-3xl"></div>
-        </div>
+        {/* Service Details */}
+        <section className="py-24 relative bg-gradient-to-b from-gray-50 to-white dark:from-gray-900/50 dark:to-black">
+          {/* Decorative Background */}
+          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+            <div className="absolute top-1/4 -left-48 w-96 h-96 bg-teal-500/5 dark:bg-teal-500/10 rounded-full blur-3xl"></div>
+            <div className="absolute bottom-1/4 -right-48 w-96 h-96 bg-cyan-500/5 dark:bg-cyan-500/10 rounded-full blur-3xl"></div>
+          </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={selectedService.id}
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -40 }}
-              transition={{ duration: 0.7, ease: "easeOut" }}
-            >
-              {/* Hero Section */}
-              <div className="mb-20">
-                <div className="grid lg:grid-cols-2 gap-12 items-center">
-                  {/* Left Content */}
-                  <motion.div
-                    initial={{ opacity: 0, x: -30 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.2, duration: 0.6 }}
-                  >
-                    {/* Badge */}
-                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-teal-500 to-cyan-500 mb-6">
-                      <selectedService.icon className="w-5 h-5 text-white" />
-                      <span className="text-sm font-medium text-white">
-                        {selectedService.title} Solutions
-                      </span>
-                    </div>
-
-                    <h2 className="text-4xl md:text-5xl lg:text-6xl text-gray-900 dark:text-white mb-6 font-['Poppins'] font-medium">
-                      {selectedService.title}
-                    </h2>
-                    
-                    <p className="text-xl text-gray-600 dark:text-gray-400 leading-relaxed mb-8">
-                      {selectedService.tagline}
-                    </p>
-
-                    <div className="flex flex-wrap gap-4">
-                      <div className="flex items-center gap-3 px-6 py-3 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm">
-                        <div className="w-2 h-2 rounded-full bg-gradient-to-r from-teal-500 to-cyan-500 animate-pulse"></div>
-                        <span className="text-sm text-gray-700 dark:text-gray-300">24/7 Support</span>
-                      </div>
-                      <div className="flex items-center gap-3 px-6 py-3 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm">
-                        <div className="w-2 h-2 rounded-full bg-gradient-to-r from-teal-500 to-cyan-500 animate-pulse"></div>
-                        <span className="text-sm text-gray-700 dark:text-gray-300">Enterprise Ready</span>
-                      </div>
-                      <div className="flex items-center gap-3 px-6 py-3 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm">
-                        <div className="w-2 h-2 rounded-full bg-gradient-to-r from-teal-500 to-cyan-500 animate-pulse"></div>
-                        <span className="text-sm text-gray-700 dark:text-gray-300">Scalable</span>
-                      </div>
-                    </div>
-                  </motion.div>
-
-                  {/* Right Image */}
-                  <motion.div
-                    initial={{ opacity: 0, x: 30 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.3, duration: 0.6 }}
-                    className="relative"
-                  >
-                    <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3]">
-                      <ImageWithFallback
-                        src={selectedService.image}
-                        alt={selectedService.title}
-                        className="w-full h-full object-cover"
-                      />
-                      {/* Gradient Overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-br from-teal-500 to-cyan-500 opacity-20 mix-blend-multiply"></div>
-                      
-                      {/* Floating Stats Card */}
-                      <motion.div
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: 0.6 }}
-                        className="absolute bottom-6 left-6 right-6 bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl rounded-2xl p-6 shadow-xl border border-white/20"
-                      >
-                        <div className="grid grid-cols-3 gap-6">
-                          <div className="text-center">
-                            <div className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-cyan-500 mb-1">
-                              {selectedService.features.length}+
-                            </div>
-                            <div className="text-xs text-gray-600 dark:text-gray-400">Features</div>
-                          </div>
-                          <div className="text-center border-x border-gray-200 dark:border-gray-700">
-                            <div className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-cyan-500 mb-1">
-                              99.9%
-                            </div>
-                            <div className="text-xs text-gray-600 dark:text-gray-400">Uptime</div>
-                          </div>
-                          <div className="text-center">
-                            <div className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-cyan-500 mb-1">
-                              24/7
-                            </div>
-                            <div className="text-xs text-gray-600 dark:text-gray-400">Support</div>
-                          </div>
-                        </div>
-                      </motion.div>
-                    </div>
-
-                    {/* Decorative Elements */}
-                    <div className="absolute -top-6 -right-6 w-32 h-32 bg-gradient-to-br from-teal-500 to-cyan-500 rounded-3xl opacity-20 blur-2xl -z-10"></div>
-                    <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-gradient-to-tr from-teal-500 to-cyan-500 rounded-3xl opacity-20 blur-2xl -z-10"></div>
-                  </motion.div>
-                </div>
-              </div>
-
-              {/* Overview Section */}
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <AnimatePresence mode="wait">
               <motion.div
-                initial={{ opacity: 0, y: 30 }}
+                key={selectedService.id}
+                initial={{ opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
-                className="mb-16"
+                exit={{ opacity: 0, y: -40 }}
+                transition={{ duration: 0.7, ease: "easeOut" }}
               >
-                <div className="bg-white dark:bg-gray-900 rounded-3xl p-8 md:p-12 border border-gray-200 dark:border-gray-800 shadow-xl">
-                  <div className="flex items-start gap-6 mb-8">
-                    <div className="flex-shrink-0 w-14 h-14 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-500 flex items-center justify-center shadow-lg">
-                      <Sparkles className="w-7 h-7 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-2xl font-medium text-gray-900 dark:text-white mb-3 font-['Poppins']">
-                        Service Overview
-                      </h3>
-                      <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
-                        {selectedService.summary}
+                {/* Hero Section */}
+                <div className="mb-20">
+                  <div className="grid lg:grid-cols-2 gap-12 items-center">
+                    {/* Left Content */}
+                    <motion.div
+                      initial={{ opacity: 0, x: -30 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.2, duration: 0.6 }}
+                    >
+                      {/* Badge */}
+                      <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-teal-500 to-cyan-500 mb-6">
+                        <selectedService.icon className="w-5 h-5 text-white" />
+                        <span className="text-sm font-medium text-white">
+                          {selectedService.title} Solutions
+                        </span>
+                      </div>
+
+                      <h2 className="text-4xl md:text-5xl lg:text-6xl text-gray-900 dark:text-white mb-6 font-['Poppins'] font-medium">
+                        {selectedService.title}
+                      </h2>
+
+                      <p className="text-xl text-gray-600 dark:text-gray-400 leading-relaxed mb-8">
+                        {selectedService.tagline}
                       </p>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
 
-              {/* Features Grid */}
-              <motion.div
-                id="key-features"
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
-              >
-                <div className="mb-12">
-                  <h3 className="text-3xl font-medium text-gray-900 dark:text-white mb-3 font-['Poppins']">
-                    Key Features & Capabilities
-                  </h3>
-                  <p className="text-lg text-gray-600 dark:text-gray-400">
-                    Comprehensive solutions tailored for your business success
-                  </p>
-                </div>
+                      <div className="flex flex-wrap gap-4">
+                        <div className="flex items-center gap-3 px-6 py-3 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm">
+                          <div className="w-2 h-2 rounded-full bg-gradient-to-r from-teal-500 to-cyan-500 animate-pulse"></div>
+                          <span className="text-sm text-gray-700 dark:text-gray-300">
+                            24/7 Support
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-3 px-6 py-3 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm">
+                          <div className="w-2 h-2 rounded-full bg-gradient-to-r from-teal-500 to-cyan-500 animate-pulse"></div>
+                          <span className="text-sm text-gray-700 dark:text-gray-300">
+                            Enterprise Ready
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-3 px-6 py-3 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm">
+                          <div className="w-2 h-2 rounded-full bg-gradient-to-r from-teal-500 to-cyan-500 animate-pulse"></div>
+                          <span className="text-sm text-gray-700 dark:text-gray-300">
+                            Scalable
+                          </span>
+                        </div>
+                      </div>
+                    </motion.div>
 
-                {/* Features List - Professional Layout */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {selectedService.features.map((feature, idx) => {
-                    const parts = feature.split(":");
-                    const title = parts[0];
-                    const description = parts[1] || "";
+                    {/* Right Image */}
+                    <motion.div
+                      initial={{ opacity: 0, x: 30 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.3, duration: 0.6 }}
+                      className="relative"
+                    >
+                      <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3]">
+                        <ImageWithFallback
+                          src={selectedService.image}
+                          alt={selectedService.title}
+                          className="w-full h-full object-cover"
+                        />
+                        {/* Gradient Overlay */}
+                        <div className="absolute inset-0 bg-gradient-to-br from-teal-500 to-cyan-500 opacity-20 mix-blend-multiply"></div>
 
-                    return (
-                      <motion.div
-                        key={idx}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.6 + idx * 0.05 }}
-                        className="group"
-                      >
-                        <div className="relative h-full bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 hover:border-teal-500/50 dark:hover:border-teal-400/50 transition-all duration-300 overflow-hidden flex flex-col">
-                          {/* Top Accent Bar */}
-                          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-500 to-cyan-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
-                          
-                          <div className="flex flex-col h-full p-6 pt-8">
-                            {/* Number Badge */}
-                            <div className="flex items-start justify-between mb-4">
-                              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-500 flex items-center justify-center shadow-md group-hover:shadow-lg group-hover:scale-110 transition-all duration-300">
-                                <span className="text-base font-bold text-white">{String(idx + 1).padStart(2, '0')}</span>
+                        {/* Floating Stats Card */}
+                        <motion.div
+                          initial={{ opacity: 0, scale: 0.8 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          transition={{ delay: 0.6 }}
+                          className="absolute bottom-6 left-6 right-6 bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl rounded-2xl p-6 shadow-xl border border-white/20"
+                        >
+                          <div className="grid grid-cols-3 gap-6">
+                            <div className="text-center">
+                              <div className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-cyan-500 mb-1">
+                                {selectedService.features.length}+
                               </div>
-                              
-                              {/* Check Icon */}
-                              <div className="w-10 h-10 rounded-lg bg-gray-50 dark:bg-gray-800 flex items-center justify-center group-hover:bg-gradient-to-br group-hover:from-teal-500 group-hover:to-cyan-500 transition-all duration-300">
-                                <Check className="w-5 h-5 text-gray-400 dark:text-gray-500 group-hover:text-white transition-colors duration-300" />
+                              <div className="text-xs text-gray-600 dark:text-gray-400">
+                                Features
                               </div>
                             </div>
-
-                            {/* Content */}
-                            <div className="flex-1">
-                              <h4 className="text-lg font-medium text-gray-900 dark:text-white mb-3 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors duration-300">
-                                {title.trim()}
-                              </h4>
-                              {description && (
-                                <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-                                  {description.trim()}
-                                </p>
-                              )}
+                            <div className="text-center border-x border-gray-200 dark:border-gray-700">
+                              <div className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-cyan-500 mb-1">
+                                99.9%
+                              </div>
+                              <div className="text-xs text-gray-600 dark:text-gray-400">
+                                Uptime
+                              </div>
+                            </div>
+                            <div className="text-center">
+                              <div className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-cyan-500 mb-1">
+                                24/7
+                              </div>
+                              <div className="text-xs text-gray-600 dark:text-gray-400">
+                                Support
+                              </div>
                             </div>
                           </div>
+                        </motion.div>
+                      </div>
 
-                          {/* Subtle Gradient Background on Hover */}
-                          <div className="absolute inset-0 bg-gradient-to-br from-teal-500 to-cyan-500 opacity-0 group-hover:opacity-[0.03] transition-opacity duration-300 pointer-events-none"></div>
-                        </div>
-                      </motion.div>
-                    );
-                  })}
-                </div>
-
-                {/* Feature Summary Stats */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.8 }}
-                  className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6"
-                >
-                  <div className="bg-gradient-to-br from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-800">
-                    <div className="flex items-center gap-4">
-                      <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${selectedService.gradient} flex items-center justify-center shadow-md`}>
-                        <Check className="w-6 h-6 text-white" />
-                      </div>
-                      <div>
-                        <div className="text-2xl font-bold text-gray-900 dark:text-white mb-1">
-                          {selectedService.features.length}
-                        </div>
-                        <div className="text-sm text-gray-600 dark:text-gray-400">
-                          Total Features
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="bg-gradient-to-br from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-800">
-                    <div className="flex items-center gap-4">
-                      <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${selectedService.gradient} flex items-center justify-center shadow-md`}>
-                        <Sparkles className="w-6 h-6 text-white" />
-                      </div>
-                      <div>
-                        <div className="text-2xl font-bold text-gray-900 dark:text-white mb-1">
-                          Premium
-                        </div>
-                        <div className="text-sm text-gray-600 dark:text-gray-400">
-                          Quality Assured
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="bg-gradient-to-br from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-800">
-                    <div className="flex items-center gap-4">
-                      <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${selectedService.gradient} flex items-center justify-center shadow-md`}>
-                        <Zap className="w-6 h-6 text-white" />
-                      </div>
-                      <div>
-                        <div className="text-2xl font-bold text-gray-900 dark:text-white mb-1">
-                          Fast
-                        </div>
-                        <div className="text-sm text-gray-600 dark:text-gray-400">
-                          Quick Deployment
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              </motion.div>
-
-              {/* CTA for Service */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.7 }}
-                className="mt-16"
-              >
-                <div className="relative bg-gray-900 rounded-3xl p-12 overflow-hidden mb-12">
-                  <div className="relative text-center text-white">
-                    <h3 className="text-3xl font-medium mb-4 font-['Poppins'] text-white">
-                      Ready to Get Started with {selectedService.title}?
-                    </h3>
-                    <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
-                      Let's discuss how our {selectedService.title.toLowerCase()} solutions can transform your business
-                    </p>
-                    <button className="px-8 py-4 bg-white text-teal-600 rounded-xl font-medium border-2 border-white hover:bg-transparent hover:text-white hover:border-white transform hover:-translate-y-1 transition-all duration-300">
-                      Schedule a Consultation
-                    </button>
+                      {/* Decorative Elements */}
+                      <div className="absolute -top-6 -right-6 w-32 h-32 bg-gradient-to-br from-teal-500 to-cyan-500 rounded-3xl opacity-20 blur-2xl -z-10"></div>
+                      <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-gradient-to-tr from-teal-500 to-cyan-500 rounded-3xl opacity-20 blur-2xl -z-10"></div>
+                    </motion.div>
                   </div>
                 </div>
 
-                {/* Our Clients Section */}
+                {/* Overview Section */}
                 <motion.div
                   initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6 }}
-                  className="overflow-hidden"
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.4 }}
+                  className="mb-16"
                 >
-                  <h2 className="text-3xl md:text-4xl text-gray-900 dark:text-white mb-3 text-center font-['Poppins'] font-medium">
-                    Our Clients
-                  </h2>
-                  <p className="text-base text-gray-600 dark:text-gray-300 text-center mb-10 max-w-2xl mx-auto">
-                    Trusted by leading organizations worldwide
-                  </p>
-
-                  {/* Scrolling Client Cards */}
-                  <div className="relative">
-                    <div className="flex gap-6 overflow-hidden">
-                      <motion.div
-                        animate={{
-                          x: [0, -1800],
-                        }}
-                        transition={{
-                          duration: 30,
-                          repeat: Infinity,
-                          ease: "linear",
-                        }}
-                        className="flex gap-6 flex-shrink-0"
-                      >
-                        {[
-                          { name: "Y4D", gradient: "from-blue-500 to-purple-600", initials: "Y4D" },
-                          { name: "Gems Muse", gradient: "from-pink-500 to-rose-600", initials: "GM" },
-                          { name: "Samagra Logic", gradient: "from-orange-500 to-red-600", initials: "SM" },
-                          { name: "Quantum Network", gradient: "from-cyan-500 to-blue-600", initials: "QN" },
-                          { name: "UBS Bill", gradient: "from-green-500 to-emerald-600", initials: "UB" },
-                          { name: "AEROWING", gradient: "from-violet-500 to-purple-600", initials: "AW" },
-                          { name: "Career Hub Technology", gradient: "from-amber-500 to-orange-600", initials: "CHT" }
-                        ].map((client, index) => (
-                          <div
-                            key={`first-${client.name}-${index}`}
-                            className="relative group flex-shrink-0 w-64"
-                          >
-                            <div className="absolute -inset-0.5 bg-gradient-to-r from-teal-500 to-cyan-500 rounded-xl opacity-30 group-hover:opacity-50 blur transition duration-300"></div>
-                            <div className="relative bg-white dark:bg-gray-900 rounded-xl overflow-hidden h-32 border border-gray-200 dark:border-gray-700 transition-all duration-300">
-                              {/* Gradient Background */}
-                              <div className={`absolute inset-0 bg-gradient-to-br ${client.gradient} opacity-10 group-hover:opacity-20 transition-opacity duration-300`}></div>
-                              
-                              {/* Pattern Overlay */}
-                              <div className="absolute inset-0 opacity-5" style={{
-                                backgroundImage: `radial-gradient(circle at 2px 2px, currentColor 1px, transparent 0)`,
-                                backgroundSize: '24px 24px'
-                              }}></div>
-
-                              {/* Content */}
-                              <div className="relative h-full flex items-center justify-center p-6">
-                                {/* Client Name */}
-                                <h3 className="text-base font-semibold text-gray-900 dark:text-white text-center font-['Poppins'] leading-tight">
-                                  {client.name}
-                                </h3>
-                              </div>
-                            </div>
-                          </div>
-                        ))}.
-                      </motion.div>
-
-                      {/* Duplicate for seamless loop */}
-                      <motion.div
-                        animate={{
-                          x: [0, -1800],
-                        }}
-                        transition={{
-                          duration: 30,
-                          repeat: Infinity,
-                          ease: "linear",
-                        }}
-                        className="flex gap-6 flex-shrink-0"
-                      >
-                        {[
-                          { name: "Y4D", gradient: "from-blue-500 to-purple-600", initials: "Y4D" },
-                          { name: "Gems Muse", gradient: "from-pink-500 to-rose-600", initials: "GM" },
-                          { name: "Samagra Logic", gradient: "from-orange-500 to-red-600", initials: "SM" },
-                          { name: "Quantum Network", gradient: "from-cyan-500 to-blue-600", initials: "QN" },
-                          { name: "UBS Bill", gradient: "from-green-500 to-emerald-600", initials: "UB" },
-                          { name: "AEROWING", gradient: "from-violet-500 to-purple-600", initials: "AW" },
-                          { name: "Career Hub Technology", gradient: "from-amber-500 to-orange-600", initials: "CHT" }
-                        ].map((client, index) => (
-                          <div
-                            key={`second-${client.name}-${index}`}
-                            className="relative group flex-shrink-0 w-64"
-                          >
-                            <div className="absolute -inset-0.5 bg-gradient-to-r from-teal-500 to-cyan-500 rounded-xl opacity-30 group-hover:opacity-50 blur transition duration-300"></div>
-                            <div className="relative bg-white dark:bg-gray-900 rounded-xl overflow-hidden h-32 border border-gray-200 dark:border-gray-700 transition-all duration-300">
-                              {/* Gradient Background */}
-                              <div className={`absolute inset-0 bg-gradient-to-br ${client.gradient} opacity-10 group-hover:opacity-20 transition-opacity duration-300`}></div>
-                              
-                              {/* Pattern Overlay */}
-                              <div className="absolute inset-0 opacity-5" style={{
-                                backgroundImage: `radial-gradient(circle at 2px 2px, currentColor 1px, transparent 0)`,
-                                backgroundSize: '24px 24px'
-                              }}></div>
-
-                              {/* Content */}
-                              <div className="relative h-full flex items-center justify-center p-6">
-                                {/* Client Name */}
-                                <h3 className="text-base font-semibold text-gray-900 dark:text-white text-center font-['Poppins'] leading-tight">
-                                  {client.name}
-                                </h3>
-                              </div>
-                            </div>
-                          </div>
-                        ))}
-                      </motion.div>
+                  <div className="bg-white dark:bg-gray-900 rounded-3xl p-8 md:p-12 border border-gray-200 dark:border-gray-800 shadow-xl">
+                    <div className="flex items-start gap-6 mb-8">
+                      <div className="flex-shrink-0 w-14 h-14 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-500 flex items-center justify-center shadow-lg">
+                        <Sparkles className="w-7 h-7 text-white" />
+                      </div>
+                      <div>
+                        <h3 className="text-2xl font-medium text-gray-900 dark:text-white mb-3 font-['Poppins']">
+                          Service Overview
+                        </h3>
+                        <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+                          {selectedService.summary}
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </motion.div>
+
+                {/* Features Grid */}
+                <motion.div
+                  id="key-features"
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.5 }}
+                >
+                  <div className="mb-12">
+                    <h3 className="text-3xl font-medium text-gray-900 dark:text-white mb-3 font-['Poppins']">
+                      Key Features & Capabilities
+                    </h3>
+                    <p className="text-lg text-gray-600 dark:text-gray-400">
+                      Comprehensive solutions tailored for your business success
+                    </p>
+                  </div>
+
+                  {/* Features List - Professional Layout */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {selectedService.features.map((feature, idx) => {
+                      const parts = feature.split(":");
+                      const title = parts[0];
+                      const description = parts[1] || "";
+
+                      return (
+                        <motion.div
+                          key={idx}
+                          initial={{ opacity: 0, y: 20 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: 0.6 + idx * 0.05 }}
+                          className="group"
+                        >
+                          <div className="relative h-full bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 hover:border-teal-500/50 dark:hover:border-teal-400/50 transition-all duration-300 overflow-hidden flex flex-col">
+                            {/* Top Accent Bar */}
+                            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-500 to-cyan-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
+
+                            <div className="flex flex-col h-full p-6 pt-8">
+                              {/* Number Badge */}
+                              <div className="flex items-start justify-between mb-4">
+                                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-500 flex items-center justify-center shadow-md group-hover:shadow-lg group-hover:scale-110 transition-all duration-300">
+                                  <span className="text-base font-bold text-white">
+                                    {String(idx + 1).padStart(2, "0")}
+                                  </span>
+                                </div>
+
+                                {/* Check Icon */}
+                                <div className="w-10 h-10 rounded-lg bg-gray-50 dark:bg-gray-800 flex items-center justify-center group-hover:bg-gradient-to-br group-hover:from-teal-500 group-hover:to-cyan-500 transition-all duration-300">
+                                  <Check className="w-5 h-5 text-gray-400 dark:text-gray-500 group-hover:text-white transition-colors duration-300" />
+                                </div>
+                              </div>
+
+                              {/* Content */}
+                              <div className="flex-1">
+                                <h4 className="text-lg font-medium text-gray-900 dark:text-white mb-3 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors duration-300">
+                                  {title.trim()}
+                                </h4>
+                                {description && (
+                                  <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                                    {description.trim()}
+                                  </p>
+                                )}
+                              </div>
+                            </div>
+
+                            {/* Subtle Gradient Background on Hover */}
+                            <div className="absolute inset-0 bg-gradient-to-br from-teal-500 to-cyan-500 opacity-0 group-hover:opacity-[0.03] transition-opacity duration-300 pointer-events-none"></div>
+                          </div>
+                        </motion.div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Feature Summary Stats */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.8 }}
+                    className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6"
+                  >
+                    <div className="bg-gradient-to-br from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-800">
+                      <div className="flex items-center gap-4">
+                        <div
+                          className={`w-12 h-12 rounded-xl bg-gradient-to-br ${selectedService.gradient} flex items-center justify-center shadow-md`}
+                        >
+                          <Check className="w-6 h-6 text-white" />
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold text-gray-900 dark:text-white mb-1">
+                            {selectedService.features.length}
+                          </div>
+                          <div className="text-sm text-gray-600 dark:text-gray-400">
+                            Total Features
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-gradient-to-br from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-800">
+                      <div className="flex items-center gap-4">
+                        <div
+                          className={`w-12 h-12 rounded-xl bg-gradient-to-br ${selectedService.gradient} flex items-center justify-center shadow-md`}
+                        >
+                          <Sparkles className="w-6 h-6 text-white" />
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold text-gray-900 dark:text-white mb-1">
+                            Premium
+                          </div>
+                          <div className="text-sm text-gray-600 dark:text-gray-400">
+                            Quality Assured
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-gradient-to-br from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-800">
+                      <div className="flex items-center gap-4">
+                        <div
+                          className={`w-12 h-12 rounded-xl bg-gradient-to-br ${selectedService.gradient} flex items-center justify-center shadow-md`}
+                        >
+                          <Zap className="w-6 h-6 text-white" />
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold text-gray-900 dark:text-white mb-1">
+                            Fast
+                          </div>
+                          <div className="text-sm text-gray-600 dark:text-gray-400">
+                            Quick Deployment
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                </motion.div>
+
+                {/* CTA for Service */}
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.7 }}
+                  className="mt-16"
+                >
+                  <div className="relative bg-gray-900 rounded-3xl p-12 overflow-hidden mb-12">
+                    <div className="relative text-center text-white">
+                      <h3 className="text-3xl font-medium mb-4 font-['Poppins'] text-white">
+                        Ready to Get Started with {selectedService.title}?
+                      </h3>
+                      <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
+                        Let's discuss how our{" "}
+                        {selectedService.title.toLowerCase()} solutions can
+                        transform your business
+                      </p>
+                      <button className="px-8 py-4 bg-white text-teal-600 rounded-xl font-medium border-2 border-white hover:bg-transparent hover:text-white hover:border-white transform hover:-translate-y-1 transition-all duration-300">
+                        Schedule a Consultation
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Our Clients Section */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6 }}
+                    className="overflow-hidden"
+                  >
+                    <h2 className="text-3xl md:text-4xl text-gray-900 dark:text-white mb-3 text-center font-['Poppins'] font-medium">
+                      Our Clients
+                    </h2>
+                    <p className="text-base text-gray-600 dark:text-gray-300 text-center mb-10 max-w-2xl mx-auto">
+                      Trusted by leading organizations worldwide
+                    </p>
+
+                    {/* Scrolling Client Cards */}
+                    <div className="relative">
+                      <div className="flex gap-6 overflow-hidden">
+                        <motion.div
+                          animate={{
+                            x: [0, -1800],
+                          }}
+                          transition={{
+                            duration: 30,
+                            repeat: Infinity,
+                            ease: "linear",
+                          }}
+                          className="flex gap-6 flex-shrink-0"
+                        >
+                          {[
+                            {
+                              name: "Y4D",
+                              gradient: "from-blue-500 to-purple-600",
+                              initials: "Y4D",
+                            },
+                            {
+                              name: "Gems Muse",
+                              gradient: "from-pink-500 to-rose-600",
+                              initials: "GM",
+                            },
+                            {
+                              name: "Samagra Logic",
+                              gradient: "from-orange-500 to-red-600",
+                              initials: "SM",
+                            },
+                            {
+                              name: "Quantum Network",
+                              gradient: "from-cyan-500 to-blue-600",
+                              initials: "QN",
+                            },
+                            {
+                              name: "UBS Bill",
+                              gradient: "from-green-500 to-emerald-600",
+                              initials: "UB",
+                            },
+                            {
+                              name: "AEROWING",
+                              gradient: "from-violet-500 to-purple-600",
+                              initials: "AW",
+                            },
+                            {
+                              name: "Career Hub Technology",
+                              gradient: "from-amber-500 to-orange-600",
+                              initials: "CHT",
+                            },
+                          ].map((client, index) => (
+                            <div
+                              key={`first-${client.name}-${index}`}
+                              className="relative group flex-shrink-0 w-64"
+                            >
+                              <div className="absolute -inset-0.5 bg-gradient-to-r from-teal-500 to-cyan-500 rounded-xl opacity-30 group-hover:opacity-50 blur transition duration-300"></div>
+                              <div className="relative bg-white dark:bg-gray-900 rounded-xl overflow-hidden h-32 border border-gray-200 dark:border-gray-700 transition-all duration-300">
+                                {/* Gradient Background */}
+                                <div
+                                  className={`absolute inset-0 bg-gradient-to-br ${client.gradient} opacity-10 group-hover:opacity-20 transition-opacity duration-300`}
+                                ></div>
+
+                                {/* Pattern Overlay */}
+                                <div
+                                  className="absolute inset-0 opacity-5"
+                                  style={{
+                                    backgroundImage: `radial-gradient(circle at 2px 2px, currentColor 1px, transparent 0)`,
+                                    backgroundSize: "24px 24px",
+                                  }}
+                                ></div>
+
+                                {/* Content */}
+                                <div className="relative h-full flex items-center justify-center p-6">
+                                  {/* Client Name */}
+                                  <h3 className="text-base font-semibold text-gray-900 dark:text-white text-center font-['Poppins'] leading-tight">
+                                    {client.name}
+                                  </h3>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                          .
+                        </motion.div>
+
+                        {/* Duplicate for seamless loop */}
+                        <motion.div
+                          animate={{
+                            x: [0, -1800],
+                          }}
+                          transition={{
+                            duration: 30,
+                            repeat: Infinity,
+                            ease: "linear",
+                          }}
+                          className="flex gap-6 flex-shrink-0"
+                        >
+                          {[
+                            {
+                              name: "Y4D",
+                              gradient: "from-blue-500 to-purple-600",
+                              initials: "Y4D",
+                            },
+                            {
+                              name: "Gems Muse",
+                              gradient: "from-pink-500 to-rose-600",
+                              initials: "GM",
+                            },
+                            {
+                              name: "Samagra Logic",
+                              gradient: "from-orange-500 to-red-600",
+                              initials: "SM",
+                            },
+                            {
+                              name: "Quantum Network",
+                              gradient: "from-cyan-500 to-blue-600",
+                              initials: "QN",
+                            },
+                            {
+                              name: "UBS Bill",
+                              gradient: "from-green-500 to-emerald-600",
+                              initials: "UB",
+                            },
+                            {
+                              name: "AEROWING",
+                              gradient: "from-violet-500 to-purple-600",
+                              initials: "AW",
+                            },
+                            {
+                              name: "Career Hub Technology",
+                              gradient: "from-amber-500 to-orange-600",
+                              initials: "CHT",
+                            },
+                          ].map((client, index) => (
+                            <div
+                              key={`second-${client.name}-${index}`}
+                              className="relative group flex-shrink-0 w-64"
+                            >
+                              <div className="absolute -inset-0.5 bg-gradient-to-r from-teal-500 to-cyan-500 rounded-xl opacity-30 group-hover:opacity-50 blur transition duration-300"></div>
+                              <div className="relative bg-white dark:bg-gray-900 rounded-xl overflow-hidden h-32 border border-gray-200 dark:border-gray-700 transition-all duration-300">
+                                {/* Gradient Background */}
+                                <div
+                                  className={`absolute inset-0 bg-gradient-to-br ${client.gradient} opacity-10 group-hover:opacity-20 transition-opacity duration-300`}
+                                ></div>
+
+                                {/* Pattern Overlay */}
+                                <div
+                                  className="absolute inset-0 opacity-5"
+                                  style={{
+                                    backgroundImage: `radial-gradient(circle at 2px 2px, currentColor 1px, transparent 0)`,
+                                    backgroundSize: "24px 24px",
+                                  }}
+                                ></div>
+
+                                {/* Content */}
+                                <div className="relative h-full flex items-center justify-center p-6">
+                                  {/* Client Name */}
+                                  <h3 className="text-base font-semibold text-gray-900 dark:text-white text-center font-['Poppins'] leading-tight">
+                                    {client.name}
+                                  </h3>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </motion.div>
+                      </div>
+                    </div>
+                  </motion.div>
+                </motion.div>
               </motion.div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      </section>
-    </div>
+            </AnimatePresence>
+          </div>
+        </section>
+      </div>
+    </>
   );
 }
