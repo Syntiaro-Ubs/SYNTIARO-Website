@@ -159,23 +159,24 @@ export function ContactForm() {
                 />
               </div>
 
-              {/* Submit Button */}
-              <div className="flex justify-center pt-2">
-                <Button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 text-white shadow-lg hover:shadow-xl transition-all duration-300 px-8 py-2.5 group"
-                >
-                  {isSubmitting ? (
-                    "Sending..."
-                  ) : (
-                    <>
-                      Submit
-                      <Send className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
-                    </>
-                  )}
-                </Button>
-              </div>
+             {/* Submit Button */}
+<div className="flex justify-center pt-2">
+  <Button
+    type="submit"
+    disabled={isSubmitting}
+    className="bg-gradient-to-r from-blue-800 to-blue-900 hover:from-blue-900 hover:to-blue-800 text-white border border-blue-500 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 px-8 py-2.5 flex items-center justify-center group"
+  >
+    {isSubmitting ? (
+      "Sending..."
+    ) : (
+      <>
+        Send Message
+        <Send className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
+      </>
+    )}
+  </Button>
+</div>
+
             </form>
           </motion.div>
         </motion.div>

@@ -1,16 +1,16 @@
 import { createRoot } from "react-dom/client";
 import App from "./app/App.jsx";
 import "./styles/index.css";
-
-console.log("main.jsx loaded");
-console.log("App component:", App);
+import favicon from "./assets/favicon.png";
 
 const rootElement = document.getElementById("root");
-console.log("Root element:", rootElement);
 
 if (rootElement) {
+  const link = document.createElement("link");
+  link.rel = "icon";
+  link.type = "image/png";
+  link.href = favicon;
+  document.head.appendChild(link);
+
   createRoot(rootElement).render(<App />);
-  console.log("App rendered");
-} else {
-  console.error("Root element not found!");
 }

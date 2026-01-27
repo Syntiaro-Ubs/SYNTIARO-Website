@@ -13,6 +13,7 @@ import { Login } from "./pages/Login";
 import { POS } from "./pages/POS";
 import { Product } from "./pages/Product";
 import { Services } from "./pages/Services";
+import{Marketing} from"./pages/Marketing"
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState("home");
@@ -35,6 +36,8 @@ export default function App() {
         return <Services />;
       case "career":
         return <Career />;
+        case "marketing":
+        return <Marketing />;
       case "login":
         return <Login />;
       default:

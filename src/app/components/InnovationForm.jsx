@@ -398,14 +398,15 @@ export function InnovationForm() {
                 </div>
 
                 {/* Submit Button - Professional and smaller */}
-                <div className="flex justify-center">
-                  <Button
-                    type="submit"
-                    className="bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 dark:from-teal-600 dark:to-cyan-600 dark:hover:from-teal-700 dark:hover:to-cyan-700 text-white px-8 py-2.5 border-0 shadow-lg transition-colors duration-300"
-                  >
-                    Submit Innovation
-                  </Button>
-                </div>
+<div className="flex justify-center">
+  <Button
+    type="submit"
+    className="bg-gradient-to-r from-blue-800 to-blue-900 hover:from-blue-900 hover:to-blue-800 dark:from-blue-700 dark:to-blue-800 dark:hover:from-blue-800 dark:hover:to-blue-900 text-white px-6 py-2 rounded-md border border-blue-500 shadow-lg hover:shadow-xl transition-all duration-300"
+  >
+    Submit Innovation
+  </Button>
+</div>
+
               </form>
             </CardContent>
           </Card>

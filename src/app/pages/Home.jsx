@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform } from "motion/react";
 import { Sparkles, Rocket, Users, Award, TrendingUp, Target, Zap, Globe, Shield, Code, Server, Database, Cloud, Cpu, Lock, ArrowRight, GraduationCap, ShoppingCart, CheckCircle, Sprout, Heart, Building2, Briefcase, Lightbulb, BookOpen, Eye, Truck, Package } from "lucide-react";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+import posImage from "../../assets/pos.png";
 
 export function Home() {
   const { scrollYProgress } = useScroll();
@@ -10,7 +11,7 @@ export function Home() {
   return (
     <div className="pt-16">
       {/* Hero Section - Banner Size */}
-<section className="relative overflow-hidden bg-gradient-to-br from-gray-900 via-black to-slate-950 dark:from-black dark:via-gray-950 dark:to-black h-[500px] md:h-[600px] flex items-center">
+<section className="relative overflow-hidden bg-gradient-to-br from-gray-900 via-black to-slate-950 dark:from-black dark:via-gray-950 dark:to-black h-[400px] sm:h-[500px] md:h-[600px] lg:h-[700px] flex items-center">
   <div className="absolute inset-0 opacity-30">
     <div className="absolute inset-0 bg-[url('/src/assets/imgh.png')] bg-cover bg-center bg-no-repeat"></div>
     <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-black/40"></div>
@@ -322,10 +323,11 @@ export function Home() {
                 {/* Image Section - Upper Part */}
                 <div className="relative h-48 overflow-hidden">
                   <ImageWithFallback
-                    src="https://images.unsplash.com/photo-1742238896849-303d74d8a8de?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjByZXRhaWwlMjBwb3MlMjBzeXN0ZW18ZW58MXx8fHwxNzY3MDAyMDk5fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
-                    alt="Modern POS System"
-                    className="w-full h-full object-cover"
-                  />
+  src={posImage}
+  alt="POS System"
+  className="w-full h-full object-cover"
+/>
+
                   <div className="absolute inset-0 bg-gradient-to-b from-teal-500/20 to-cyan-500/20" />
                 </div>
 
@@ -537,89 +539,92 @@ export function Home() {
       </section>
 
       {/* Mission & Vision */}
-      <section className="py-16 bg-white dark:bg-gray-900 transition-colors duration-300">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-10"
-          >
-            <h2 className="text-3xl md:text-4xl text-blue-900 dark:text-white mb-2 font-['Poppins'] font-medium">
-              Our Mission & Vision
-            </h2>
-          </motion.div>
+<section className="py-16 bg-white dark:bg-gray-900 transition-colors duration-300">
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <motion.div
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6 }}
+      className="text-center mb-10"
+    >
+      <h2 className="text-3xl md:text-4xl text-blue-900 dark:text-white mb-2 font-['Poppins'] font-medium">
+        Our Mission & Vision
+      </h2>
+    </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="relative bg-gradient-to-br from-blue-50 to-teal-50 dark:from-gray-800 dark:to-gray-900 p-8 rounded-2xl shadow-2xl hover:shadow-3xl transition-all duration-500 overflow-hidden group"
-            >
-              <motion.div
-                animate={{
-                  scale: [1, 1.2, 1],
-                  rotate: [0, 90, 0],
-                }}
-                transition={{
-                  duration: 20,
-                  repeat: Infinity,
-                  ease: "linear"
-                }}
-                className="absolute -top-20 -right-20 w-48 h-48 bg-teal-300/20 dark:bg-teal-500/20 rounded-full blur-3xl"
-              ></motion.div>
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+      {/* Mission Card */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="relative bg-gradient-to-br from-blue-50 to-teal-50 dark:from-gray-800 dark:to-gray-900 p-8 rounded-2xl shadow-2xl hover:shadow-3xl transition-all duration-500 overflow-hidden group"
+      >
+        <motion.div
+          animate={{
+            scale: [1, 1.2, 1],
+            rotate: [0, 90, 0],
+          }}
+          transition={{
+            duration: 20,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+          className="absolute -top-20 -right-20 w-48 h-48 bg-teal-300/20 dark:bg-teal-500/20 rounded-full blur-3xl"
+        ></motion.div>
 
-              <div className="relative z-10 flex items-center gap-4 mb-4">
-                <div className="w-14 h-14 bg-gradient-to-br from-teal-500 to-cyan-500 rounded-2xl flex items-center justify-center shadow-2xl flex-shrink-0">
-                  <Target className="w-7 h-7 text-white" />
-                </div>
-                <h3 className="text-2xl font-normal text-blue-900 dark:text-white">
-                  Mission
-                </h3>
-              </div>
-              <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed relative z-10">
-                To empower businesses and innovators by delivering scalable, transformative, and future-ready technology solutions that drive measurable impact.
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="relative bg-gradient-to-br from-teal-50 to-cyan-50 dark:from-gray-800 dark:to-gray-900 p-8 rounded-2xl shadow-2xl hover:shadow-3xl transition-all duration-500 overflow-hidden group"
-            >
-              <motion.div
-                animate={{
-                  scale: [1, 1.2, 1],
-                  rotate: [0, -90, 0],
-                }}
-                transition={{
-                  duration: 20,
-                  repeat: Infinity,
-                  ease: "linear"
-                }}
-                className="absolute -top-20 -left-20 w-48 h-48 bg-cyan-300/20 dark:bg-cyan-500/20 rounded-full blur-3xl"
-              ></motion.div>
-
-              <div className="relative z-10 flex items-center gap-4 mb-4">
-                <div className="w-14 h-14 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-2xl flex items-center justify-center shadow-2xl flex-shrink-0">
-                  <Eye className="w-7 h-7 text-white" />
-                </div>
-                <h3 className="text-2xl font-normal text-blue-900 dark:text-white">
-                  Vision
-                </h3>
-              </div>
-              <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed relative z-10">
-                To become a global leader in digital innovation, fostering a world where ideas evolve into breakthrough solutions that shape industries and uplift communities.
-              </p>
-            </motion.div>
+        <div className="relative z-10 flex items-center gap-4 mb-4">
+          <div className="w-14 h-14 bg-gradient-to-br from-teal-500 to-cyan-500 rounded-2xl flex items-center justify-center shadow-2xl flex-shrink-0">
+            <Target className="w-7 h-7 text-white" />
           </div>
+          <h3 className="text-2xl font-normal text-blue-900 dark:text-white">
+            Mission
+          </h3>
         </div>
-      </section>
+        <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed relative z-10">
+          To empower businesses and innovators by delivering scalable, transformative, and future-ready technology solutions that drive measurable impact.
+        </p>
+      </motion.div>
+
+      {/* Vision Card */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="relative bg-gradient-to-br from-teal-50 to-cyan-50 dark:from-gray-800 dark:to-gray-900 p-8 rounded-2xl shadow-2xl hover:shadow-3xl transition-all duration-500 overflow-hidden group"
+      >
+        <motion.div
+          animate={{
+            scale: [1, 1.2, 1],
+            rotate: [0, -90, 0],
+          }}
+          transition={{
+            duration: 20,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+          className="absolute -top-20 -left-20 w-48 h-48 bg-cyan-300/20 dark:bg-cyan-500/20 rounded-full blur-3xl"
+        ></motion.div>
+
+        <div className="relative z-10 flex items-center gap-4 mb-4">
+          <div className="w-14 h-14 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-2xl flex items-center justify-center shadow-2xl flex-shrink-0">
+            <Eye className="w-7 h-7 text-white" />
+          </div>
+          <h3 className="text-2xl font-normal text-blue-900 dark:text-white">
+            Vision
+          </h3>
+        </div>
+        <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed relative z-10">
+          To become a global leader in digital innovation, fostering a world where ideas evolve into breakthrough solutions that shape industries and uplift communities.
+        </p>
+      </motion.div>
+    </div>
+  </div>
+</section>
+
 
       {/* Why Choose SYNTIARO */}
       <section className="py-10 bg-gray-50 dark:bg-gray-800 transition-colors duration-300">
@@ -777,6 +782,96 @@ export function Home() {
           </div>
         </div>
       </section>
+       {/* Marketing Solutions – Querybee */}
+<section className="py-10 bg-gray-50 dark:bg-gray-800 transition-colors duration-300 relative overflow-hidden">
+  <div className="absolute inset-0 opacity-5 dark:opacity-10">
+    <div
+      className="absolute inset-0"
+      style={{
+        backgroundImage:
+          "radial-gradient(circle at 1px 1px, rgb(20,184,166) 1px, transparent 0)",
+        backgroundSize: "40px 40px",
+      }}
+    ></div>
+  </div>
+
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6 }}
+      className="text-center mb-8"
+    >
+      <h2 className="text-3xl md:text-4xl text-blue-900 dark:text-white mb-2 font-['Poppins'] font-medium">
+  Marketing With{" "}
+  <a
+    href="https://www.linkedin.com/company/querybe/"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-cyan-600 dark:from-teal-400 dark:to-cyan-400 hover:underline"
+  >
+    Querybe
+  </a>
+</h2>
+
+      <p className="text-base text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+        Data-driven marketing solutions designed to increase visibility,
+        engagement, and conversions.
+      </p>
+    </motion.div>
+
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {[
+        {
+          icon: Globe,
+          title: "SEO Optimization",
+          desc: "Boost search rankings, organic traffic, and long-term brand visibility with proven SEO strategies.",
+        },
+        {
+          icon: Target,
+          title: "Lead Generation",
+          desc: "Convert visitors into qualified leads using optimized funnels and performance marketing.",
+        },
+        {
+          icon: TrendingUp,
+          title: "Awareness Campaigns",
+          desc: "Build brand authority through targeted digital campaigns across multiple platforms.",
+        },
+      ].map((item, index) => (
+        <motion.div
+          key={index}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: index * 0.1 }}
+          whileHover={{ y: -6 }}
+          onClick={() => window.scrollTo({ top: 0 })}
+          className="group cursor-pointer bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 border border-gray-200 dark:border-gray-700"
+        >
+          <div className="w-12 h-12 mb-4 bg-gradient-to-br from-teal-500 to-cyan-500 rounded-xl flex items-center justify-center shadow-lg">
+            <item.icon className="w-6 h-6 text-white" />
+          </div>
+
+          <h3 className="text-lg font-normal text-blue-900 dark:text-white mb-2">
+            {item.title}
+          </h3>
+          <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+            {item.desc}
+          </p>
+
+          <div
+            onClick={() => window.location.href = "/marketing"}
+            className="inline-flex items-center gap-2 text-sm text-teal-600 dark:text-teal-400 font-medium"
+          >
+            Explore Marketing
+            <ArrowRight className="w-4 h-4" />
+          </div>
+        </motion.div>
+      ))}
+    </div>
+  </div>
+</section>
 
       {/* Final CTA */}
       <section className="py-12 bg-white dark:bg-gray-900 transition-colors duration-300 relative overflow-hidden">
