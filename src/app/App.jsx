@@ -10,8 +10,6 @@ import { Home } from "./pages/Home";
 import { Innovation } from "./pages/Innovation";
 import { LMS } from "./pages/LMS";
 import { Login } from "./pages/Login";
-import { POS } from "./pages/POS";
-import { Product } from "./pages/Product";
 import { Services } from "./pages/Services";
 import{Marketing} from"./pages/Marketing"
 
@@ -24,10 +22,6 @@ export default function App() {
         return <Home />;
       case "about":
         return <AboutUs />;
-      case "product":
-        return <Product />;
-      case "pos":
-        return <POS />;
       case "lms":
         return <LMS />;
       case "innovation":

@@ -4,7 +4,6 @@ import {
   GraduationCap,
   Heart,
   Palette,
-  ShoppingCart,
   Sprout,
   TrendingUp,
   Users,
@@ -17,7 +16,7 @@ export function Product() {
     <>
       <SEO
         title="Our Products - SYNTIARO"
-        description="Explore SYNTIARO's innovative product portfolio including LMS, POS systems, and custom digital solutions designed to transform your business operations."
+        description="Explore SYNTIARO's innovative product portfolio including LMS and custom digital solutions designed to transform your business operations."
       />
       <div className="pt-16">
         {/* Hero Section */}
@@ -67,7 +66,7 @@ export function Product() {
             </motion.div>
 
             {/* Featured Products */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
+            <div className="max-w-xl mx-auto mb-16">
               {[
                 {
                   icon: GraduationCap,
@@ -76,14 +75,6 @@ export function Product() {
                   description:
                     "Learning Management System for modern education delivery and tracking.",
                   gradient: "from-blue-600 to-indigo-600",
-                },
-                {
-                  icon: ShoppingCart,
-                  title: "POS",
-                  subtitle: "Point of Sale System",
-                  description:
-                    "Point of Sale system designed for seamless billing and business operations.",
-                  gradient: "from-teal-600 to-cyan-600",
                 },
               ].map((product, index) => (
                 <motion.div

@@ -2,6 +2,9 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "motion/react";
 import servicesBg from "../../assets/services.jpg";
 import SEO from "../components/SEO";
+import gemsMuseLogo from "../../assets/Gems muse.jpeg";
+import interndeskLogo from "../../assets/interndesknewlogos.png";
+import y4dLogo from "../../assets/Y4D.jpeg";
 
 import {
   Sprout,
@@ -19,6 +22,7 @@ import {
   Sparkles,
   Zap,
   TrendingUp,
+  ExternalLink,
 } from "lucide-react";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 
@@ -238,6 +242,7 @@ const services = [
 export function Services() {
   const [selectedService, setSelectedService] = useState(services[0]);
   const [hasUserInteracted, setHasUserInteracted] = useState(false);
+  const [activeClient, setActiveClient] = useState(null);
   const { scrollYProgress } = useScroll();
   const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
   const scale = useTransform(scrollYProgress, [0, 0.2], [1, 0.95]);
@@ -261,7 +266,7 @@ export function Services() {
     <>
       <SEO
         title="Our Services - SYNTIARO"
-        description="Discover SYNTIARO's comprehensive range of technology services including software development, digital transformation, LMS, POS systems, and innovative solutions for your business."
+        description="Discover SYNTIARO's comprehensive range of technology services including software development, digital transformation, LMS, and innovative solutions for your business."
       />
       <div className="min-h-screen bg-white dark:bg-black transition-colors duration-300 overflow-x-hidden">
         {/* Hero Banner Section */}
@@ -755,176 +760,237 @@ export function Services() {
                     <h2 className="text-3xl md:text-4xl text-gray-900 dark:text-white mb-3 text-center font-['Poppins'] font-medium">
                       Our Clients
                     </h2>
-                    <p className="text-base text-gray-600 dark:text-gray-300 text-center mb-10 max-w-2xl mx-auto">
-                      Trusted by leading organizations worldwide
+                    <p className="text-base text-gray-600 dark:text-gray-300 text-center mb-8 max-w-2xl mx-auto">
+                      Trusted by leading organizations worldwide — Click on any client to view UI/UX design breakdown
                     </p>
 
-                    {/* Scrolling Client Cards */}
-                    <div className="relative">
-                      <div className="flex gap-6 overflow-hidden">
-                        <motion.div
-                          animate={{
-                            x: [0, -1800],
-                          }}
-                          transition={{
-                            duration: 30,
-                            repeat: Infinity,
-                            ease: "linear",
-                          }}
-                          className="flex gap-6 flex-shrink-0"
-                        >
-                          {[
-                            {
-                              name: "Y4D",
-                              gradient: "from-blue-500 to-purple-600",
-                              initials: "Y4D",
-                            },
-                            {
-                              name: "Gems Muse",
-                              gradient: "from-pink-500 to-rose-600",
-                              initials: "GM",
-                            },
-                            {
-                              name: "Samagra Logic",
-                              gradient: "from-orange-500 to-red-600",
-                              initials: "SM",
-                            },
-                            {
-                              name: "Quantum Network",
-                              gradient: "from-cyan-500 to-blue-600",
-                              initials: "QN",
-                            },
-                            {
-                              name: "UBS Bill",
-                              gradient: "from-green-500 to-emerald-600",
-                              initials: "UB",
-                            },
-                            {
-                              name: "AEROWING",
-                              gradient: "from-violet-500 to-purple-600",
-                              initials: "AW",
-                            },
-                            {
-                              name: "Career Hub Technology",
-                              gradient: "from-amber-500 to-orange-600",
-                              initials: "CHT",
-                            },
-                          ].map((client, index) => (
+                    {/* Horizontal Scrolling Client Row */}
+                    <div className="relative mb-6">
+                      <div className="flex gap-6 overflow-x-auto pb-4 pt-2 no-scrollbar">
+                        {[
+                          {
+                            id: "interndesk",
+                            name: "Interndesk",
+                            initials: "ID",
+                            logo: interndeskLogo,
+                            url: "https://interndesk.in/",
+                            category: "EdTech & Career Portal",
+                            gradient: "from-teal-500 to-cyan-600",
+                            description: "Architected a high-converting, user-centric portal for students and recruiters. Engineered with seamless dashboard analytics, real-time application tracking, and an intuitive multi-step application flow.",
+                            tags: ["Student Dashboard UI", "Automated Skill Matcher", "Real-Time Tracking Flow"],
+                          },
+                          {
+                            id: "sportxclub",
+                            name: "Sportxclub",
+                            initials: "SXC",
+                            url: "https://sportxclub.com/",
+                            category: "Sports & Community Hub",
+                            gradient: "from-emerald-500 to-teal-600",
+                            description: "Designed a dynamic, high-energy digital experience featuring dark-mode glassmorphism, instant venue reservation calendars, community leaderboards, and mobile-first gesture navigation.",
+                            tags: ["Dark Mode Glassmorphism", "Venue Reservation UI", "Community Leaderboard"],
+                          },
+                          {
+                            id: "y4d",
+                            name: "Y4d India & Global",
+                            initials: "Y4D",
+                            logo: y4dLogo,
+                            category: "NGO & Social Development",
+                            gradient: "from-blue-500 to-indigo-600",
+                            description: "Developed an empathetic, accessible human-centered web presence highlighting global social initiatives, transparent donation counters, volunteer sign-up flows, and story-driven visual layouts.",
+                            tags: ["Human-Centered UI", "Live Impact Meters", "Streamlined Contribution"],
+                          },
+                          {
+                            id: "gemsmuse",
+                            name: "Gemsmuse",
+                            initials: "GM",
+                            logo: gemsMuseLogo,
+                            category: "Bespoke Jewelry E-Commerce",
+                            gradient: "from-pink-500 to-rose-600",
+                            description: "Crafted a sophisticated, luxury e-commerce experience with ultra-clean aesthetic lines, high-resolution 360° product viewers, interactive custom sizing guides, and elegant micro-interactions.",
+                            tags: ["Luxury Editorial Styling", "360° Interactive Viewer", "Frictionless Checkout"],
+                          },
+                          {
+                            id: "unicornjewels",
+                            name: "Unicornjewels",
+                            initials: "UJ",
+                            category: "Fine Gems & Accessories",
+                            gradient: "from-amber-500 to-yellow-600",
+                            description: "Engineered a high-performing digital storefront emphasizing high-contrast visuals, rich metallic color schemes, dynamic gemstone filtering engines, and an optimized 1-click mobile checkout flow.",
+                            tags: ["High-Contrast Visuals", "Gemstone Filter Engine", "Mobile 1-Click Checkout"],
+                          },
+                          {
+                            id: "ameya",
+                            name: "Ameya New York",
+                            initials: "ANY",
+                            category: "Global Fashion & Lifestyle",
+                            gradient: "from-purple-500 to-violet-600",
+                            description: "Built an editorial-inspired fashion platform featuring fluid grid lookbooks, immersive video backgrounds, dynamic currency conversion, and global order tracking interfaces.",
+                            tags: ["Editorial Lookbook Grid", "Fluid Canvas Animation", "Multi-Currency Engine"],
+                          },
+                          {
+                            id: "samgra",
+                            name: "Samgra Logic",
+                            initials: "SL",
+                            category: "Enterprise IT & Analytics",
+                            gradient: "from-orange-500 to-red-600",
+                            description: "Built a sleek corporate B2B platform equipped with real-time data visualization widgets, interactive ROI calculators, architecture maps, and enterprise lead capture funnels.",
+                            tags: ["B2B Data Visualization", "Interactive ROI Calculator", "Enterprise Lead Engine"],
+                          },
+                          {
+                            id: "careerhub",
+                            name: "Careerhubtechnology",
+                            initials: "CHT",
+                            category: "IT Skill & Career Accelerator",
+                            gradient: "from-cyan-500 to-blue-600",
+                            description: "Designed a comprehensive IT learning ecosystem with interactive course progress roadmaps, live workshop schedules, skill rating dashboards, and recruiter connect cards.",
+                            tags: ["Learning Roadmap UI", "Live Workshop Scheduler", "Recruiter Connect Portal"],
+                          },
+                        ].map((client, index) => {
+                          const isSelected = activeClient?.id === client.id;
+                          return (
                             <div
-                              key={`first-${client.name}-${index}`}
-                              className="relative group flex-shrink-0 w-64"
+                              key={client.id}
+                              onClick={() => setActiveClient(isSelected ? null : client)}
+                              className="relative group flex-shrink-0 w-64 cursor-pointer"
                             >
-                              <div className="absolute -inset-0.5 bg-gradient-to-r from-teal-500 to-cyan-500 rounded-xl opacity-30 group-hover:opacity-50 blur transition duration-300"></div>
-                              <div className="relative bg-white dark:bg-gray-900 rounded-xl overflow-hidden h-32 border border-gray-200 dark:border-gray-700 transition-all duration-300">
-                                {/* Gradient Background */}
-                                <div
-                                  className={`absolute inset-0 bg-gradient-to-br ${client.gradient} opacity-10 group-hover:opacity-20 transition-opacity duration-300`}
-                                ></div>
-
-                                {/* Pattern Overlay */}
-                                <div
-                                  className="absolute inset-0 opacity-5"
-                                  style={{
-                                    backgroundImage: `radial-gradient(circle at 2px 2px, currentColor 1px, transparent 0)`,
-                                    backgroundSize: "24px 24px",
-                                  }}
-                                ></div>
-
-                                {/* Content */}
-                                <div className="relative h-full flex items-center justify-center p-6">
-                                  {/* Client Name */}
-                                  <h3 className="text-base font-semibold text-gray-900 dark:text-white text-center font-['Poppins'] leading-tight">
-                                    {client.name}
-                                  </h3>
+                              <div className={`absolute -inset-0.5 bg-gradient-to-r ${client.gradient} rounded-xl opacity-30 group-hover:opacity-100 transition duration-300 ${isSelected ? "opacity-100 ring-2 ring-teal-500" : ""}`}></div>
+                              <div className={`relative bg-white dark:bg-gray-900 rounded-xl overflow-hidden h-32 border transition-all duration-300 flex flex-col justify-between p-5 ${isSelected ? "border-teal-500 shadow-xl bg-teal-50/20 dark:bg-teal-950/20" : "border-gray-200 dark:border-gray-700"}`}>
+                                <div className={`absolute inset-0 bg-gradient-to-br ${client.gradient} ${isSelected ? "opacity-25" : "opacity-10 group-hover:opacity-20"} transition-opacity duration-300`}></div>
+                                <div className="relative z-10 flex items-center justify-between">
+                                  {client.logo ? (
+                                    <div className="w-10 h-10 rounded-lg bg-white overflow-hidden flex items-center justify-center p-0.5 border border-gray-200 shadow-md">
+                                      <img src={client.logo} alt={client.name} className="w-full h-full object-contain rounded" />
+                                    </div>
+                                  ) : (
+                                    <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${client.gradient} flex items-center justify-center text-white font-bold text-xs shadow-md`}>
+                                      {client.initials}
+                                    </div>
+                                  )}
+                                  <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20">
+                                    #{index + 1}
+                                  </span>
+                                </div>
+                                <div className="relative z-10">
+                                  <div className="flex items-center justify-between gap-1">
+                                    <h3 className="text-sm font-bold text-gray-900 dark:text-white font-['Poppins'] leading-tight truncate">
+                                      {client.name}
+                                    </h3>
+                                    {client.url && (
+                                      <a
+                                        href={client.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        onClick={(e) => e.stopPropagation()}
+                                        className="text-teal-600 dark:text-teal-400 hover:text-teal-500 p-0.5 flex-shrink-0"
+                                        title={`Visit ${client.name}`}
+                                      >
+                                        <ExternalLink className="w-3.5 h-3.5" />
+                                      </a>
+                                    )}
+                                  </div>
+                                  <div className="flex items-center justify-between mt-1">
+                                    <span className="text-[11px] text-teal-600 dark:text-teal-400 font-medium">
+                                      {client.category}
+                                    </span>
+                                    <span className="text-[10px] text-gray-500 dark:text-gray-400 font-semibold group-hover:text-teal-500 transition-colors">
+                                      {isSelected ? "Close ▲" : "View UI/UX ▼"}
+                                    </span>
+                                  </div>
                                 </div>
                               </div>
                             </div>
-                          ))}
-                          .
-                        </motion.div>
-
-                        {/* Duplicate for seamless loop */}
-                        <motion.div
-                          animate={{
-                            x: [0, -1800],
-                          }}
-                          transition={{
-                            duration: 30,
-                            repeat: Infinity,
-                            ease: "linear",
-                          }}
-                          className="flex gap-6 flex-shrink-0"
-                        >
-                          {[
-                            {
-                              name: "Y4D",
-                              gradient: "from-blue-500 to-purple-600",
-                              initials: "Y4D",
-                            },
-                            {
-                              name: "Gems Muse",
-                              gradient: "from-pink-500 to-rose-600",
-                              initials: "GM",
-                            },
-                            {
-                              name: "Samagra Logic",
-                              gradient: "from-orange-500 to-red-600",
-                              initials: "SM",
-                            },
-                            {
-                              name: "Quantum Network",
-                              gradient: "from-cyan-500 to-blue-600",
-                              initials: "QN",
-                            },
-                            {
-                              name: "UBS Bill",
-                              gradient: "from-green-500 to-emerald-600",
-                              initials: "UB",
-                            },
-                            {
-                              name: "AEROWING",
-                              gradient: "from-violet-500 to-purple-600",
-                              initials: "AW",
-                            },
-                            {
-                              name: "Career Hub Technology",
-                              gradient: "from-amber-500 to-orange-600",
-                              initials: "CHT",
-                            },
-                          ].map((client, index) => (
-                            <div
-                              key={`second-${client.name}-${index}`}
-                              className="relative group flex-shrink-0 w-64"
-                            >
-                              <div className="absolute -inset-0.5 bg-gradient-to-r from-teal-500 to-cyan-500 rounded-xl opacity-30 group-hover:opacity-50 blur transition duration-300"></div>
-                              <div className="relative bg-white dark:bg-gray-900 rounded-xl overflow-hidden h-32 border border-gray-200 dark:border-gray-700 transition-all duration-300">
-                                {/* Gradient Background */}
-                                <div
-                                  className={`absolute inset-0 bg-gradient-to-br ${client.gradient} opacity-10 group-hover:opacity-20 transition-opacity duration-300`}
-                                ></div>
-
-                                {/* Pattern Overlay */}
-                                <div
-                                  className="absolute inset-0 opacity-5"
-                                  style={{
-                                    backgroundImage: `radial-gradient(circle at 2px 2px, currentColor 1px, transparent 0)`,
-                                    backgroundSize: "24px 24px",
-                                  }}
-                                ></div>
-
-                                {/* Content */}
-                                <div className="relative h-full flex items-center justify-center p-6">
-                                  {/* Client Name */}
-                                  <h3 className="text-base font-semibold text-gray-900 dark:text-white text-center font-['Poppins'] leading-tight">
-                                    {client.name}
-                                  </h3>
-                                </div>
-                              </div>
-                            </div>
-                          ))}
-                        </motion.div>
+                          );
+                        })}
                       </div>
                     </div>
+
+                    {/* Interactive UI/UX Client Details Showcase Card */}
+                    <AnimatePresence mode="wait">
+                      {activeClient && (
+                        <motion.div
+                          key={activeClient.id}
+                          initial={{ opacity: 0, height: 0, y: -10 }}
+                          animate={{ opacity: 1, height: "auto", y: 0 }}
+                          exit={{ opacity: 0, height: 0, y: -10 }}
+                          transition={{ duration: 0.4 }}
+                          className="mt-4 bg-gradient-to-br from-white to-gray-50 dark:from-gray-900 dark:to-gray-800/90 rounded-2xl p-6 border-2 border-teal-500/40 shadow-2xl relative overflow-hidden"
+                        >
+                          <div className={`absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${activeClient.gradient}`}></div>
+                          
+                          <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 relative z-10">
+                            <div className="flex-grow">
+                              <div className="flex items-center gap-3 mb-2">
+                                {activeClient.logo ? (
+                                  <div className="w-12 h-12 rounded-xl bg-white overflow-hidden flex items-center justify-center p-1 border border-gray-200 shadow-md flex-shrink-0">
+                                    <img src={activeClient.logo} alt={activeClient.name} className="w-full h-full object-contain rounded-lg" />
+                                  </div>
+                                ) : (
+                                  <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${activeClient.gradient} flex items-center justify-center text-white font-bold text-sm shadow-md flex-shrink-0`}>
+                                    {activeClient.initials}
+                                  </div>
+                                )}
+                                <div>
+                                  <div className="flex items-center gap-3">
+                                    <h3 className="text-2xl font-bold text-gray-900 dark:text-white font-['Poppins']">
+                                      {activeClient.name}
+                                    </h3>
+                                    {activeClient.url && (
+                                      <a
+                                        href={activeClient.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1.5 px-3 py-1 bg-teal-500/10 hover:bg-teal-500/20 text-teal-600 dark:text-teal-400 rounded-lg text-xs font-semibold transition-colors border border-teal-500/20"
+                                      >
+                                        <ExternalLink className="w-3.5 h-3.5" />
+                                        Visit Website
+                                      </a>
+                                    )}
+                                  </div>
+                                  <span className="text-xs font-semibold text-teal-600 dark:text-teal-400">
+                                    {activeClient.category}
+                                  </span>
+                                </div>
+                              </div>
+
+                              <div className="mt-4">
+                                <h4 className="text-xs uppercase font-bold tracking-wider text-gray-400 dark:text-gray-500 mb-1">
+                                  UI/UX Design & Architecture Breakdown:
+                                </h4>
+                                <p className="text-sm text-gray-700 dark:text-gray-200 leading-relaxed font-normal">
+                                  {activeClient.description}
+                                </p>
+                              </div>
+                            </div>
+
+                            <div className="flex-shrink-0 md:max-w-xs w-full bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
+                              <h4 className="text-xs uppercase font-bold tracking-wider text-gray-400 dark:text-gray-500 mb-2">
+                                Key UI/UX Highlights:
+                              </h4>
+                              <div className="flex flex-col gap-2">
+                                {activeClient.tags.map((tag, tIdx) => (
+                                  <div
+                                    key={tIdx}
+                                    className="flex items-center gap-2 text-xs font-medium text-gray-800 dark:text-gray-200"
+                                  >
+                                    <span className="w-2 h-2 rounded-full bg-teal-500 flex-shrink-0"></span>
+                                    {tag}
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="mt-4 pt-3 border-t border-gray-200 dark:border-gray-700/60 flex justify-end">
+                            <button
+                              onClick={() => setActiveClient(null)}
+                              className="text-xs font-semibold text-gray-500 hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
+                            >
+                              ✕ Close Details
+                            </button>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </motion.div>
                 </motion.div>
               </motion.div>

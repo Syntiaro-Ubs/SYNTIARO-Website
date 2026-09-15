@@ -3,7 +3,7 @@ import { Helmet } from "react-helmet-async";
 const SEO = ({
   title = "SYNTIARO - Empowering Innovation Through Technology",
   description = "SYNTIARO: Empowering innovation through technology. Discover digital solutions that transform ideas into reality.",
-  keywords = "innovation, technology, digital solutions, software development, LMS, POS, Syntiaro",
+  keywords = "innovation, technology, digital solutions, software development, LMS, Syntiaro",
   image = "/assets/preview-image.jpg",
   url = "https://www.syntiaro.com/",
   type = "website",
