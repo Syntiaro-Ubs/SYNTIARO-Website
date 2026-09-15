@@ -90,7 +90,7 @@ export function Footer() {
               <div>
                 <p className="text-teal-400 dark:text-teal-500 font-semibold mb-1">Add :-</p>
                 <p>
-                  First Floor No-101, Gurudwara chowk, Shree Ganesh Building, near Akurdi Railway Station Rd, Akurdi, Pune-411033
+                  NIRMAN PARADISE, SHOP NO 9, PLOT NO-ADC H 20 SEC 26, Ganga Nagar Rd, PCNTDA, Pune, Maharashtra 411044
                 </p>
               </div>
             </div>
