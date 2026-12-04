@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from "motion/react";
-import { Sparkles, Rocket, Users, Award, TrendingUp, Target, Zap, Globe, Shield, Code, Server, Database, Cloud, Cpu, Lock, ArrowRight, GraduationCap, CheckCircle, Sprout, Heart, Building2, Briefcase, Lightbulb, BookOpen, Eye, Truck, Package } from "lucide-react";
+import { Sparkles, Rocket, Users, Award, TrendingUp, Target, Zap, Globe, Shield, Code, Server, Database, Cloud, Cpu, Lock, ArrowRight, GraduationCap, CheckCircle, Sprout, Heart, HandHeart, HeartHandshake, Building2, Briefcase, Lightbulb, BookOpen, Eye, Truck, Package } from "lucide-react";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 
 export function Home() {
@@ -10,98 +10,98 @@ export function Home() {
   return (
     <div className="pt-16">
       {/* Hero Section - Banner Size */}
-<section className="relative overflow-hidden bg-gradient-to-br from-gray-900 via-black to-slate-950 dark:from-black dark:via-gray-950 dark:to-black h-[400px] sm:h-[500px] md:h-[600px] lg:h-[700px] flex items-center">
-  <div className="absolute inset-0 opacity-30">
-    <div className="absolute inset-0 bg-[url('/src/assets/imgh.png')] bg-cover bg-center bg-no-repeat"></div>
-    <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-black/40"></div>
-  </div>
+      <section className="relative overflow-hidden bg-gradient-to-br from-gray-900 via-black to-slate-950 dark:from-black dark:via-gray-950 dark:to-black h-[400px] sm:h-[500px] md:h-[600px] lg:h-[700px] flex items-center">
+        <div className="absolute inset-0 opacity-30">
+          <div className="absolute inset-0 bg-[url('/src/assets/imgh.png')] bg-cover bg-center bg-no-repeat"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-black/40"></div>
+        </div>
 
-  {/* Animated Particles */}
-  <div className="absolute inset-0 overflow-hidden pointer-events-none">
-    {[...Array(15)].map((_, i) => (
-      <motion.div
-        key={i}
-        className="absolute w-2 h-2 bg-teal-400/30 rounded-full"
-        initial={{ 
-          x: typeof window !== 'undefined' ? Math.random() * window.innerWidth : 0,
-          y: typeof window !== 'undefined' ? Math.random() * 600 : 0,
-          scale: Math.random() * 0.5 + 0.5
-        }}
-        animate={{
-          y: typeof window !== 'undefined' ? [null, Math.random() * 600] : [0, 500],
-          x: typeof window !== 'undefined' ? [null, Math.random() * window.innerWidth] : [0, 500],
-          opacity: [0, 1, 0],
-        }}
-        transition={{
-          duration: Math.random() * 10 + 10,
-          repeat: Infinity,
-          ease: "linear"
-        }}
-      />
-    ))}
-  </div>
+        {/* Animated Particles */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          {[...Array(15)].map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute w-2 h-2 bg-teal-400/30 rounded-full"
+              initial={{
+                x: typeof window !== 'undefined' ? Math.random() * window.innerWidth : 0,
+                y: typeof window !== 'undefined' ? Math.random() * 600 : 0,
+                scale: Math.random() * 0.5 + 0.5
+              }}
+              animate={{
+                y: typeof window !== 'undefined' ? [null, Math.random() * 600] : [0, 500],
+                x: typeof window !== 'undefined' ? [null, Math.random() * window.innerWidth] : [0, 500],
+                opacity: [0, 1, 0],
+              }}
+              transition={{
+                duration: Math.random() * 10 + 10,
+                repeat: Infinity,
+                ease: "linear"
+              }}
+            />
+          ))}
+        </div>
 
-  {/* Floating Gradient Orbs */}
-  <motion.div
-    animate={{
-      scale: [1, 1.2, 1],
-      rotate: [0, 180, 360],
-    }}
-    transition={{
-      duration: 20,
-      repeat: Infinity,
-      ease: "linear"
-    }}
-    className="absolute top-10 left-5 w-80 h-80 bg-gradient-to-r from-teal-500/20 to-cyan-500/20 rounded-full blur-3xl"
-  />
-  <motion.div
-    animate={{
-      scale: [1, 1.3, 1],
-      rotate: [360, 180, 0],
-    }}
-    transition={{
-      duration: 25,
-      repeat: Infinity,
-      ease: "linear"
-    }}
-    className="absolute bottom-10 right-5 w-80 h-80 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-full blur-3xl"
-  />
+        {/* Floating Gradient Orbs */}
+        <motion.div
+          animate={{
+            scale: [1, 1.2, 1],
+            rotate: [0, 180, 360],
+          }}
+          transition={{
+            duration: 20,
+            repeat: Infinity,
+            ease: "linear"
+          }}
+          className="absolute top-10 left-5 w-80 h-80 bg-gradient-to-r from-teal-500/20 to-cyan-500/20 rounded-full blur-3xl"
+        />
+        <motion.div
+          animate={{
+            scale: [1, 1.3, 1],
+            rotate: [360, 180, 0],
+          }}
+          transition={{
+            duration: 25,
+            repeat: Infinity,
+            ease: "linear"
+          }}
+          className="absolute bottom-10 right-5 w-80 h-80 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-full blur-3xl"
+        />
 
-  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-    <div className="flex items-center justify-center min-h-full">
-      {/* Text Content */}
-      <motion.div
-        style={{ opacity, scale }}
-        className="text-center max-w-4xl"
-      >
-        {/* Main Heading */}
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-4xl md:text-6xl lg:text-7xl text-white mb-8"
-          style={{ fontWeight: 100, letterSpacing: '0.02em', lineHeight: '1.2' }}
-        >
-          Transforming Ideas Into{' '}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-cyan-400 to-blue-400">
-            Digital Reality
-          </span>
-        </motion.h1>
-        
-        {/* Description */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          className="text-lg md:text-xl text-gray-300/90 max-w-2xl mx-auto"
-          style={{ fontWeight: 300, lineHeight: '1.6' }}
-        >
-          Empowering businesses with scalable, future-ready technology solutions
-        </motion.p>
-      </motion.div>
-    </div>
-  </div>
-</section>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+          <div className="flex items-center justify-center min-h-full">
+            {/* Text Content */}
+            <motion.div
+              style={{ opacity, scale }}
+              className="text-center max-w-4xl"
+            >
+              {/* Main Heading */}
+              <motion.h1
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+                className="text-4xl md:text-6xl lg:text-7xl text-white mb-8"
+                style={{ fontWeight: 100, letterSpacing: '0.02em', lineHeight: '1.2' }}
+              >
+                Transforming Ideas Into{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-cyan-400 to-blue-400">
+                  Digital Reality
+                </span>
+              </motion.h1>
+
+              {/* Description */}
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.5 }}
+                className="text-lg md:text-xl text-gray-300/90 max-w-2xl mx-auto"
+                style={{ fontWeight: 300, lineHeight: '1.6' }}
+              >
+                Empowering businesses with scalable, future-ready technology solutions
+              </motion.p>
+            </motion.div>
+          </div>
+        </div>
+      </section>
 
 
       {/* Our Innovation Services */}
@@ -165,7 +165,7 @@ export function Home() {
                 className="group relative bg-white dark:bg-gray-800 p-6 rounded-2xl transition-all duration-500 shadow-lg hover:shadow-2xl border border-gray-200 dark:border-gray-700"
               >
                 <div className={`absolute inset-0 bg-gradient-to-br ${service.color} opacity-0 group-hover:opacity-5 transition-opacity duration-500`}></div>
-                
+
                 <div className="relative z-10 flex items-center gap-3 mb-4">
                   <div className={`w-10 h-10 bg-gradient-to-br ${service.color} rounded-xl flex items-center justify-center shadow-lg relative flex-shrink-0`}>
                     <service.icon className="w-5 h-5 text-white" />
@@ -187,7 +187,7 @@ export function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            whileHover={{ 
+            whileHover={{
               boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.5)",
               y: -5
             }}
@@ -296,7 +296,7 @@ export function Home() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {[
               {
                 icon: Code,
@@ -334,42 +334,51 @@ export function Home() {
                 gradient: "from-emerald-500 to-teal-500",
                 badgeColor: "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
               },
+              {
+                icon: HeartHandshake,
+                title: "NGO & Impact Solutions",
+                description:
+                  "Accessible platforms featuring transparent donation flows, volunteer management, and real-time impact reporting.",
+                tags: ["Donor Portals", "Volunteer Hub", "Impact Metrics", "Accessibility"],
+                gradient: "from-amber-500 to-orange-500",
+                badgeColor: "text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20",
+              },
             ].map((item, index) => (
-              <motion.div
+              <motion.article
                 key={index}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                whileHover={{ y: -6 }}
-                className="group relative bg-gray-50 dark:bg-gray-800/80 p-6 rounded-2xl transition-all duration-500 shadow-lg hover:shadow-2xl border border-gray-200 dark:border-gray-700 flex flex-col justify-between"
+                whileHover={{ y: -4 }}
+                className="group relative min-w-0 bg-gray-50 dark:bg-gray-800/80 p-4 rounded-xl transition-all duration-500 shadow-lg hover:shadow-2xl border border-gray-200 dark:border-gray-700 flex flex-col justify-between"
               >
                 <div>
                   <div
-                    className={`w-12 h-12 mb-4 bg-gradient-to-br ${item.gradient} rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300`}
+                    className={`w-10 h-10 mb-3 bg-gradient-to-br ${item.gradient} rounded-lg flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300`}
                   >
-                    <item.icon className="w-6 h-6 text-white" />
+                    <item.icon className="w-5 h-5 text-white" />
                   </div>
 
-                  <h3 className="text-lg font-medium text-blue-900 dark:text-white mb-2">
+                  <h3 className="text-base font-medium text-blue-900 dark:text-white mb-1.5 leading-snug">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+                  <p className="text-xs text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
                     {item.description}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-gray-200 dark:border-gray-700/60 mt-auto">
+                <div className="flex flex-wrap gap-1 pt-2.5 border-t border-gray-200 dark:border-gray-700/60 mt-auto">
                   {item.tags.map((tag, idx) => (
                     <span
                       key={idx}
-                      className={`text-xs px-2 py-0.5 rounded-md font-medium border ${item.badgeColor}`}
+                      className={`text-[11px] px-1.5 py-0.5 rounded font-medium border ${item.badgeColor}`}
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
-              </motion.div>
+              </motion.article>
             ))}
           </div>
 
@@ -460,9 +469,9 @@ export function Home() {
                 color: "from-amber-500 to-orange-500"
               },
               {
-                icon: Users,
-                title: "HRM & CRM",
-                description: "Optimized workforce management solutions.",
+                icon: HandHeart,
+                title: "NGO & Non-Profit",
+                description: "Digital platforms for donors and social impact.",
                 color: "from-purple-500 to-violet-500"
               },
               {
@@ -493,7 +502,7 @@ export function Home() {
                 className="group bg-white dark:bg-gray-900 p-6 rounded-2xl transition-all duration-500 shadow-lg hover:shadow-2xl relative overflow-hidden h-full"
               >
                 <div className={`absolute inset-0 bg-gradient-to-br ${industry.color} opacity-0 group-hover:opacity-5 transition-opacity duration-500`}></div>
-                
+
                 <div className="relative z-10 flex items-center gap-3 mb-4">
                   <div className={`w-10 h-10 bg-gradient-to-br ${industry.color} rounded-xl flex items-center justify-center shadow-lg relative flex-shrink-0`}>
                     <industry.icon className="w-5 h-5 text-white" />
@@ -513,91 +522,91 @@ export function Home() {
       </section>
 
       {/* Mission & Vision */}
-<section className="py-16 bg-white dark:bg-gray-900 transition-colors duration-300">
-  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <motion.div
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-      className="text-center mb-10"
-    >
-      <h2 className="text-3xl md:text-4xl text-blue-900 dark:text-white mb-2 font-['Poppins'] font-medium">
-        Our Mission & Vision
-      </h2>
-    </motion.div>
+      <section className="py-16 bg-white dark:bg-gray-900 transition-colors duration-300">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-10"
+          >
+            <h2 className="text-3xl md:text-4xl text-blue-900 dark:text-white mb-2 font-['Poppins'] font-medium">
+              Our Mission & Vision
+            </h2>
+          </motion.div>
 
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
-      {/* Mission Card */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-        className="relative bg-gradient-to-br from-blue-50 to-teal-50 dark:from-gray-800 dark:to-gray-900 p-8 rounded-2xl shadow-2xl hover:shadow-3xl transition-all duration-500 overflow-hidden group"
-      >
-        <motion.div
-          animate={{
-            scale: [1, 1.2, 1],
-            rotate: [0, 90, 0],
-          }}
-          transition={{
-            duration: 20,
-            repeat: Infinity,
-            ease: "linear",
-          }}
-          className="absolute -top-20 -right-20 w-48 h-48 bg-teal-300/20 dark:bg-teal-500/20 rounded-full blur-3xl"
-        ></motion.div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            {/* Mission Card */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="relative bg-gradient-to-br from-blue-50 to-teal-50 dark:from-gray-800 dark:to-gray-900 p-8 rounded-2xl shadow-2xl hover:shadow-3xl transition-all duration-500 overflow-hidden group"
+            >
+              <motion.div
+                animate={{
+                  scale: [1, 1.2, 1],
+                  rotate: [0, 90, 0],
+                }}
+                transition={{
+                  duration: 20,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+                className="absolute -top-20 -right-20 w-48 h-48 bg-teal-300/20 dark:bg-teal-500/20 rounded-full blur-3xl"
+              ></motion.div>
 
-        <div className="relative z-10 flex items-center gap-4 mb-4">
-          <div className="w-14 h-14 bg-gradient-to-br from-teal-500 to-cyan-500 rounded-2xl flex items-center justify-center shadow-2xl flex-shrink-0">
-            <Target className="w-7 h-7 text-white" />
+              <div className="relative z-10 flex items-center gap-4 mb-4">
+                <div className="w-14 h-14 bg-gradient-to-br from-teal-500 to-cyan-500 rounded-2xl flex items-center justify-center shadow-2xl flex-shrink-0">
+                  <Target className="w-7 h-7 text-white" />
+                </div>
+                <h3 className="text-2xl font-normal text-blue-900 dark:text-white">
+                  Mission
+                </h3>
+              </div>
+              <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed relative z-10">
+                To empower businesses and innovators by delivering scalable, transformative, and future-ready technology solutions that drive measurable impact.
+              </p>
+            </motion.div>
+
+            {/* Vision Card */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="relative bg-gradient-to-br from-teal-50 to-cyan-50 dark:from-gray-800 dark:to-gray-900 p-8 rounded-2xl shadow-2xl hover:shadow-3xl transition-all duration-500 overflow-hidden group"
+            >
+              <motion.div
+                animate={{
+                  scale: [1, 1.2, 1],
+                  rotate: [0, -90, 0],
+                }}
+                transition={{
+                  duration: 20,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+                className="absolute -top-20 -left-20 w-48 h-48 bg-cyan-300/20 dark:bg-cyan-500/20 rounded-full blur-3xl"
+              ></motion.div>
+
+              <div className="relative z-10 flex items-center gap-4 mb-4">
+                <div className="w-14 h-14 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-2xl flex items-center justify-center shadow-2xl flex-shrink-0">
+                  <Eye className="w-7 h-7 text-white" />
+                </div>
+                <h3 className="text-2xl font-normal text-blue-900 dark:text-white">
+                  Vision
+                </h3>
+              </div>
+              <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed relative z-10">
+                To become a global leader in digital innovation, fostering a world where ideas evolve into breakthrough solutions that shape industries and uplift communities.
+              </p>
+            </motion.div>
           </div>
-          <h3 className="text-2xl font-normal text-blue-900 dark:text-white">
-            Mission
-          </h3>
         </div>
-        <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed relative z-10">
-          To empower businesses and innovators by delivering scalable, transformative, and future-ready technology solutions that drive measurable impact.
-        </p>
-      </motion.div>
-
-      {/* Vision Card */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-        className="relative bg-gradient-to-br from-teal-50 to-cyan-50 dark:from-gray-800 dark:to-gray-900 p-8 rounded-2xl shadow-2xl hover:shadow-3xl transition-all duration-500 overflow-hidden group"
-      >
-        <motion.div
-          animate={{
-            scale: [1, 1.2, 1],
-            rotate: [0, -90, 0],
-          }}
-          transition={{
-            duration: 20,
-            repeat: Infinity,
-            ease: "linear",
-          }}
-          className="absolute -top-20 -left-20 w-48 h-48 bg-cyan-300/20 dark:bg-cyan-500/20 rounded-full blur-3xl"
-        ></motion.div>
-
-        <div className="relative z-10 flex items-center gap-4 mb-4">
-          <div className="w-14 h-14 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-2xl flex items-center justify-center shadow-2xl flex-shrink-0">
-            <Eye className="w-7 h-7 text-white" />
-          </div>
-          <h3 className="text-2xl font-normal text-blue-900 dark:text-white">
-            Vision
-          </h3>
-        </div>
-        <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed relative z-10">
-          To become a global leader in digital innovation, fostering a world where ideas evolve into breakthrough solutions that shape industries and uplift communities.
-        </p>
-      </motion.div>
-    </div>
-  </div>
-</section>
+      </section>
 
 
       {/* Why Choose SYNTIARO */}
@@ -747,7 +756,7 @@ export function Home() {
                     {benefit.title}
                   </h3>
                 </div>
-                
+
                 <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed relative z-10">
                   {benefit.description}
                 </p>
@@ -756,96 +765,96 @@ export function Home() {
           </div>
         </div>
       </section>
-       {/* Marketing Solutions – Querybee */}
-<section className="py-10 bg-gray-50 dark:bg-gray-800 transition-colors duration-300 relative overflow-hidden">
-  <div className="absolute inset-0 opacity-5 dark:opacity-10">
-    <div
-      className="absolute inset-0"
-      style={{
-        backgroundImage:
-          "radial-gradient(circle at 1px 1px, rgb(20,184,166) 1px, transparent 0)",
-        backgroundSize: "40px 40px",
-      }}
-    ></div>
-  </div>
-
-  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-      className="text-center mb-8"
-    >
-      <h2 className="text-3xl md:text-4xl text-blue-900 dark:text-white mb-2 font-['Poppins'] font-medium">
-  Marketing With{" "}
-  <a
-    href="https://www.linkedin.com/company/querybe/"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-cyan-600 dark:from-teal-400 dark:to-cyan-400 hover:underline"
-  >
-    Querybe
-  </a>
-</h2>
-
-      <p className="text-base text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-        Data-driven marketing solutions designed to increase visibility,
-        engagement, and conversions.
-      </p>
-    </motion.div>
-
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {[
-        {
-          icon: Globe,
-          title: "SEO Optimization",
-          desc: "Boost search rankings, organic traffic, and long-term brand visibility with proven SEO strategies.",
-        },
-        {
-          icon: Target,
-          title: "Lead Generation",
-          desc: "Convert visitors into qualified leads using optimized funnels and performance marketing.",
-        },
-        {
-          icon: TrendingUp,
-          title: "Awareness Campaigns",
-          desc: "Build brand authority through targeted digital campaigns across multiple platforms.",
-        },
-      ].map((item, index) => (
-        <motion.div
-          key={index}
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: index * 0.1 }}
-          whileHover={{ y: -6 }}
-          onClick={() => window.scrollTo({ top: 0 })}
-          className="group cursor-pointer bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 border border-gray-200 dark:border-gray-700"
-        >
-          <div className="w-12 h-12 mb-4 bg-gradient-to-br from-teal-500 to-cyan-500 rounded-xl flex items-center justify-center shadow-lg">
-            <item.icon className="w-6 h-6 text-white" />
-          </div>
-
-          <h3 className="text-lg font-normal text-blue-900 dark:text-white mb-2">
-            {item.title}
-          </h3>
-          <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
-            {item.desc}
-          </p>
-
+      {/* Marketing Solutions – Querybee */}
+      <section className="py-10 bg-gray-50 dark:bg-gray-800 transition-colors duration-300 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-5 dark:opacity-10">
           <div
-            onClick={() => window.location.href = "/marketing"}
-            className="inline-flex items-center gap-2 text-sm text-teal-600 dark:text-teal-400 font-medium"
+            className="absolute inset-0"
+            style={{
+              backgroundImage:
+                "radial-gradient(circle at 1px 1px, rgb(20,184,166) 1px, transparent 0)",
+              backgroundSize: "40px 40px",
+            }}
+          ></div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-8"
           >
-            Explore Marketing
-            <ArrowRight className="w-4 h-4" />
+            <h2 className="text-3xl md:text-4xl text-blue-900 dark:text-white mb-2 font-['Poppins'] font-medium">
+              Marketing With{" "}
+              <a
+                href="https://querybe.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-cyan-600 dark:from-teal-400 dark:to-cyan-400 hover:underline"
+              >
+                Querybe
+              </a>
+            </h2>
+
+            <p className="text-base text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+              Data-driven marketing solutions designed to increase visibility,
+              engagement, and conversions.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                icon: Globe,
+                title: "SEO Optimization",
+                desc: "Boost search rankings, organic traffic, and long-term brand visibility with proven SEO strategies.",
+              },
+              {
+                icon: Target,
+                title: "Lead Generation",
+                desc: "Convert visitors into qualified leads using optimized funnels and performance marketing.",
+              },
+              {
+                icon: TrendingUp,
+                title: "Awareness Campaigns",
+                desc: "Build brand authority through targeted digital campaigns across multiple platforms.",
+              },
+            ].map((item, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                whileHover={{ y: -6 }}
+                onClick={() => window.scrollTo({ top: 0 })}
+                className="group cursor-pointer bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 border border-gray-200 dark:border-gray-700"
+              >
+                <div className="w-12 h-12 mb-4 bg-gradient-to-br from-teal-500 to-cyan-500 rounded-xl flex items-center justify-center shadow-lg">
+                  <item.icon className="w-6 h-6 text-white" />
+                </div>
+
+                <h3 className="text-lg font-normal text-blue-900 dark:text-white mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+                  {item.desc}
+                </p>
+
+                <div
+                  onClick={() => window.location.href = "/marketing"}
+                  className="inline-flex items-center gap-2 text-sm text-teal-600 dark:text-teal-400 font-medium"
+                >
+                  Explore Marketing
+                  <ArrowRight className="w-4 h-4" />
+                </div>
+              </motion.div>
+            ))}
           </div>
-        </motion.div>
-      ))}
-    </div>
-  </div>
-</section>
+        </div>
+      </section>
 
       {/* Final CTA */}
       <section className="py-12 bg-white dark:bg-gray-900 transition-colors duration-300 relative overflow-hidden">
@@ -903,7 +912,7 @@ export function Home() {
             >
               Be a Part of Excellence.
             </motion.h3>
-            
+
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -916,7 +925,7 @@ export function Home() {
           </motion.div>
         </div>
       </section>
-      
+
     </div>
   );
 }

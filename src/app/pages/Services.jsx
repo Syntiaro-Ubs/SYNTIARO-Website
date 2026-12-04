@@ -5,6 +5,10 @@ import SEO from "../components/SEO";
 import gemsMuseLogo from "../../assets/Gems muse.jpeg";
 import interndeskLogo from "../../assets/interndesknewlogos.png";
 import y4dLogo from "../../assets/Y4D.jpeg";
+import sportxclubLogo from "../../assets/sportxclub-logo.png";
+import unicornJewelsLogo from "../../assets/unicorn-jewels-logo.svg";
+import samgraLogicLogo from "../../assets/samgra-logic-logo.png";
+import careerhubLogo from "../../assets/careerhubtechnology-logo.png";
 
 import {
   Sprout,
@@ -25,6 +29,12 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "../components/ui/dialog";
 
 const services = [
   {
@@ -239,10 +249,136 @@ const services = [
   },
 ];
 
+const clients = [
+  {
+    id: "interndesk",
+    name: "Interndesk",
+    initials: "ID",
+    logo: interndeskLogo,
+    category: "EdTech & Career Portal",
+    url: "https://interndesk.in/",
+    domain: "interndesk.in",
+    gradient: "from-teal-500 to-cyan-600",
+    info: "A career and internship discovery platform connecting students, graduates, and employers with streamlined application tracking and skill-matching tools.",
+  },
+  {
+    id: "sportxclub",
+    name: "Sportxclub",
+    initials: "SXC",
+    logo: sportxclubLogo,
+    category: "Sports & Community Hub",
+    url: "https://sportxclub.com/",
+    domain: "sportxclub.com",
+    gradient: "from-emerald-500 to-teal-600",
+    info: "A sports and recreation community platform built for athletes, clubs, and enthusiasts to discover venues, manage bookings, and engage in local events.",
+  },
+  {
+    id: "y4d",
+    name: "Y4d India & Global",
+    initials: "Y4D",
+    logo: y4dLogo,
+    category: "NGO & Social Development",
+    url: "https://www.y4d.ngo/",
+    domain: "y4d.ngo",
+    gradient: "from-blue-500 to-indigo-600",
+    info: "A non-profit foundation focused on youth empowerment, education, skill development, healthcare, and community upliftment programs across India and globally.",
+  },
+  {
+    id: "gemsmuse",
+    name: "Gemsmuse",
+    initials: "GM",
+    logo: gemsMuseLogo,
+    category: "Bespoke Jewelry E-Commerce",
+    url: "https://gemsmuse.com/",
+    domain: "gemsmuse.com",
+    gradient: "from-pink-500 to-rose-600",
+    info: "A curated fine jewelry brand offering handcrafted designs, bespoke gemstone pieces, and an elevated online shopping experience.",
+  },
+  {
+    id: "unicornjewels",
+    name: "Unicornjewels",
+    initials: "UJ",
+    logo: unicornJewelsLogo,
+    category: "Fine Gems & Diamond Jewelry",
+    url: "https://unicornjewels.co/",
+    domain: "unicornjewels.co",
+    gradient: "from-amber-500 to-orange-600",
+    info: "A fine jewelry designer and manufacturer specializing in natural and lab-grown diamond jewelry with precision craftsmanship.",
+  },
+  {
+    id: "ameya",
+    name: "Ameya New York",
+    initials: "ANY",
+    category: "Global Fashion & Lifestyle",
+    gradient: "from-purple-500 to-violet-600",
+    info: "A contemporary fashion and lifestyle brand showcasing curated seasonal collections, editorial lookbooks, and modern global apparel experiences.",
+  },
+  {
+    id: "samgra",
+    name: "Samgra Logic",
+    initials: "SL",
+    logo: samgraLogicLogo,
+    category: "Business Consulting & Digital Strategy",
+    url: "https://samgralogic.com/",
+    domain: "samgralogic.com",
+    gradient: "from-orange-500 to-red-600",
+    info: "A strategic business consulting and digital solutions firm helping organizations scale through advisory, technology, and brand growth initiatives.",
+  },
+  {
+    id: "careerhub",
+    name: "Careerhubtechnology",
+    initials: "CHT",
+    logo: careerhubLogo,
+    category: "IT Training & Career Consultancy",
+    url: "https://careerhubtechnology.com/",
+    domain: "careerhubtechnology.com",
+    gradient: "from-cyan-500 to-blue-600",
+    info: "An IT skill development and career consultancy empowering learners with industry-aligned technical training, mentorship, and placement support.",
+  },
+];
+
+function ClientLogoCard({ client, onSelect, isDuplicate = false }) {
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(client)}
+      tabIndex={isDuplicate ? -1 : 0}
+      aria-label={`View ${client.name} details`}
+      className="group relative flex flex-col items-center justify-center text-center w-48 sm:w-52 px-4 py-5 rounded-2xl bg-white/95 dark:bg-gray-900/85 border border-gray-200/90 dark:border-gray-800 hover:border-teal-500/60 dark:hover:border-teal-400/50 shadow-sm hover:shadow-xl hover:shadow-teal-500/10 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-500 cursor-pointer select-none"
+    >
+      <div
+        className={`pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br ${client.gradient} opacity-0 group-hover:opacity-[0.08] transition-opacity duration-300`}
+      />
+
+      {client.logo ? (
+        <div className="relative z-10 w-28 h-14 rounded-2xl bg-white p-2 flex items-center justify-center border border-gray-200/80 dark:border-white/10 shadow-md group-hover:scale-105 transition-transform duration-300 flex-shrink-0">
+          <img
+            src={client.logo}
+            alt=""
+            loading="lazy"
+            className="w-full h-full object-contain"
+          />
+        </div>
+      ) : (
+        <div
+          aria-hidden="true"
+          className={`relative z-10 w-14 h-14 rounded-2xl bg-gradient-to-br ${client.gradient} flex items-center justify-center text-white font-semibold text-sm tracking-wider shadow-lg group-hover:scale-105 transition-transform duration-300 flex-shrink-0`}
+        >
+          {client.initials}
+        </div>
+      )}
+
+      <span className="relative z-10 mt-3.5 text-sm font-medium text-gray-900 dark:text-white font-['Poppins'] leading-snug tracking-tight">
+        {client.name}
+      </span>
+    </button>
+  );
+}
+
 export function Services() {
   const [selectedService, setSelectedService] = useState(services[0]);
   const [hasUserInteracted, setHasUserInteracted] = useState(false);
-  const [activeClient, setActiveClient] = useState(null);
+  const [selectedClient, setSelectedClient] = useState(null);
   const { scrollYProgress } = useScroll();
   const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
   const scale = useTransform(scrollYProgress, [0, 0.2], [1, 0.95]);
@@ -301,19 +437,19 @@ export function Services() {
           </div>
 
           {/* Content */}
-          <div className="relative z-10 h-full flex items-center">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <div className="relative z-10 h-full flex items-end">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-24 pb-10 sm:pb-14 flex justify-end">
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8 }}
-                className="max-w-4xl"
+                className="max-w-xl text-right"
               >
-                <h1 className="text-5xl md:text-6xl lg:text-7xl mb-6 text-white font-['Poppins'] font-light">
+                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl mb-4 text-white font-['Poppins'] font-light">
                   Our Services
                 </h1>
 
-                <p className="text-lg md:text-xl text-gray-300 max-w-2xl leading-relaxed">
+                <p className="text-lg md:text-xl text-gray-300 leading-relaxed text-balance">
                   Transform your business with our comprehensive suite of
                   cutting-edge solutions
                 </p>
@@ -750,248 +886,158 @@ export function Services() {
                   </div>
 
                   {/* Our Clients Section */}
-                  <motion.div
+                  <motion.section
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
-                    className="overflow-hidden"
+                    aria-label="Our Clients"
+                    className="relative rounded-3xl border border-gray-200/80 dark:border-gray-800/90 bg-gradient-to-b from-gray-50/90 via-white to-gray-50/80 dark:from-gray-900/70 dark:via-gray-950/90 dark:to-gray-900/70 py-10 sm:py-12 px-4 sm:px-8 overflow-hidden shadow-lg dark:shadow-2xl"
                   >
-                    <h2 className="text-3xl md:text-4xl text-gray-900 dark:text-white mb-3 text-center font-['Poppins'] font-medium">
-                      Our Clients
-                    </h2>
-                    <p className="text-base text-gray-600 dark:text-gray-300 text-center mb-8 max-w-2xl mx-auto">
-                      Trusted by leading organizations worldwide — Click on any client to view UI/UX design breakdown
-                    </p>
+                    {/* Ambient theme accent */}
+                    <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[28rem] h-48 bg-gradient-to-r from-teal-500/15 via-cyan-500/15 to-teal-500/15 rounded-full blur-3xl" />
 
-                    {/* Horizontal Scrolling Client Row */}
-                    <div className="relative mb-6">
-                      <div className="flex gap-6 overflow-x-auto pb-4 pt-2 no-scrollbar">
-                        {[
-                          {
-                            id: "interndesk",
-                            name: "Interndesk",
-                            initials: "ID",
-                            logo: interndeskLogo,
-                            url: "https://interndesk.in/",
-                            category: "EdTech & Career Portal",
-                            gradient: "from-teal-500 to-cyan-600",
-                            description: "Architected a high-converting, user-centric portal for students and recruiters. Engineered with seamless dashboard analytics, real-time application tracking, and an intuitive multi-step application flow.",
-                            tags: ["Student Dashboard UI", "Automated Skill Matcher", "Real-Time Tracking Flow"],
-                          },
-                          {
-                            id: "sportxclub",
-                            name: "Sportxclub",
-                            initials: "SXC",
-                            url: "https://sportxclub.com/",
-                            category: "Sports & Community Hub",
-                            gradient: "from-emerald-500 to-teal-600",
-                            description: "Designed a dynamic, high-energy digital experience featuring dark-mode glassmorphism, instant venue reservation calendars, community leaderboards, and mobile-first gesture navigation.",
-                            tags: ["Dark Mode Glassmorphism", "Venue Reservation UI", "Community Leaderboard"],
-                          },
-                          {
-                            id: "y4d",
-                            name: "Y4d India & Global",
-                            initials: "Y4D",
-                            logo: y4dLogo,
-                            category: "NGO & Social Development",
-                            gradient: "from-blue-500 to-indigo-600",
-                            description: "Developed an empathetic, accessible human-centered web presence highlighting global social initiatives, transparent donation counters, volunteer sign-up flows, and story-driven visual layouts.",
-                            tags: ["Human-Centered UI", "Live Impact Meters", "Streamlined Contribution"],
-                          },
-                          {
-                            id: "gemsmuse",
-                            name: "Gemsmuse",
-                            initials: "GM",
-                            logo: gemsMuseLogo,
-                            category: "Bespoke Jewelry E-Commerce",
-                            gradient: "from-pink-500 to-rose-600",
-                            description: "Crafted a sophisticated, luxury e-commerce experience with ultra-clean aesthetic lines, high-resolution 360° product viewers, interactive custom sizing guides, and elegant micro-interactions.",
-                            tags: ["Luxury Editorial Styling", "360° Interactive Viewer", "Frictionless Checkout"],
-                          },
-                          {
-                            id: "unicornjewels",
-                            name: "Unicornjewels",
-                            initials: "UJ",
-                            category: "Fine Gems & Accessories",
-                            gradient: "from-amber-500 to-yellow-600",
-                            description: "Engineered a high-performing digital storefront emphasizing high-contrast visuals, rich metallic color schemes, dynamic gemstone filtering engines, and an optimized 1-click mobile checkout flow.",
-                            tags: ["High-Contrast Visuals", "Gemstone Filter Engine", "Mobile 1-Click Checkout"],
-                          },
-                          {
-                            id: "ameya",
-                            name: "Ameya New York",
-                            initials: "ANY",
-                            category: "Global Fashion & Lifestyle",
-                            gradient: "from-purple-500 to-violet-600",
-                            description: "Built an editorial-inspired fashion platform featuring fluid grid lookbooks, immersive video backgrounds, dynamic currency conversion, and global order tracking interfaces.",
-                            tags: ["Editorial Lookbook Grid", "Fluid Canvas Animation", "Multi-Currency Engine"],
-                          },
-                          {
-                            id: "samgra",
-                            name: "Samgra Logic",
-                            initials: "SL",
-                            category: "Enterprise IT & Analytics",
-                            gradient: "from-orange-500 to-red-600",
-                            description: "Built a sleek corporate B2B platform equipped with real-time data visualization widgets, interactive ROI calculators, architecture maps, and enterprise lead capture funnels.",
-                            tags: ["B2B Data Visualization", "Interactive ROI Calculator", "Enterprise Lead Engine"],
-                          },
-                          {
-                            id: "careerhub",
-                            name: "Careerhubtechnology",
-                            initials: "CHT",
-                            category: "IT Skill & Career Accelerator",
-                            gradient: "from-cyan-500 to-blue-600",
-                            description: "Designed a comprehensive IT learning ecosystem with interactive course progress roadmaps, live workshop schedules, skill rating dashboards, and recruiter connect cards.",
-                            tags: ["Learning Roadmap UI", "Live Workshop Scheduler", "Recruiter Connect Portal"],
-                          },
-                        ].map((client, index) => {
-                          const isSelected = activeClient?.id === client.id;
-                          return (
+                    {/* Header */}
+                    <div className="relative z-10 text-center mb-8">
+                      <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-widest text-teal-700 dark:text-teal-300 bg-teal-500/10 border border-teal-500/20 mb-3">
+                        <span className="w-1.5 h-1.5 rounded-full bg-teal-500 dark:bg-teal-400" />
+                        Trusted Partners
+                      </span>
+
+                      <h2 className="text-3xl md:text-4xl text-gray-900 dark:text-white mb-2.5 font-['Poppins'] font-medium">
+                        Our{" "}
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-cyan-600 dark:from-teal-400 dark:to-cyan-400">
+                          Clients
+                        </span>
+                      </h2>
+
+                      <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 max-w-xl mx-auto">
+                        Partnering with ambitious brands, institutions, and social-impact organizations worldwide
+                      </p>
+                    </div>
+
+                    {/* Auto-Sliding Right-to-Left Marquee */}
+                    <div className="relative z-10">
+                      <div className="clients-marquee-container py-3">
+                        <div
+                          className="clients-marquee-track"
+                          data-paused={selectedClient ? "true" : "false"}
+                        >
+                          {[0, 1].map((copyIndex) => (
                             <div
-                              key={client.id}
-                              onClick={() => setActiveClient(isSelected ? null : client)}
-                              className="relative group flex-shrink-0 w-64 cursor-pointer"
+                              key={copyIndex}
+                              aria-hidden={copyIndex === 1 ? "true" : undefined}
+                              className={`clients-marquee-group${
+                                copyIndex === 1 ? " clients-marquee-duplicate" : ""
+                              }`}
                             >
-                              <div className={`absolute -inset-0.5 bg-gradient-to-r ${client.gradient} rounded-xl opacity-30 group-hover:opacity-100 transition duration-300 ${isSelected ? "opacity-100 ring-2 ring-teal-500" : ""}`}></div>
-                              <div className={`relative bg-white dark:bg-gray-900 rounded-xl overflow-hidden h-32 border transition-all duration-300 flex flex-col justify-between p-5 ${isSelected ? "border-teal-500 shadow-xl bg-teal-50/20 dark:bg-teal-950/20" : "border-gray-200 dark:border-gray-700"}`}>
-                                <div className={`absolute inset-0 bg-gradient-to-br ${client.gradient} ${isSelected ? "opacity-25" : "opacity-10 group-hover:opacity-20"} transition-opacity duration-300`}></div>
-                                <div className="relative z-10 flex items-center justify-between">
-                                  {client.logo ? (
-                                    <div className="w-10 h-10 rounded-lg bg-white overflow-hidden flex items-center justify-center p-0.5 border border-gray-200 shadow-md">
-                                      <img src={client.logo} alt={client.name} className="w-full h-full object-contain rounded" />
-                                    </div>
-                                  ) : (
-                                    <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${client.gradient} flex items-center justify-center text-white font-bold text-xs shadow-md`}>
-                                      {client.initials}
-                                    </div>
-                                  )}
-                                  <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20">
-                                    #{index + 1}
-                                  </span>
-                                </div>
-                                <div className="relative z-10">
-                                  <div className="flex items-center justify-between gap-1">
-                                    <h3 className="text-sm font-bold text-gray-900 dark:text-white font-['Poppins'] leading-tight truncate">
-                                      {client.name}
-                                    </h3>
-                                    {client.url && (
-                                      <a
-                                        href={client.url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        onClick={(e) => e.stopPropagation()}
-                                        className="text-teal-600 dark:text-teal-400 hover:text-teal-500 p-0.5 flex-shrink-0"
-                                        title={`Visit ${client.name}`}
-                                      >
-                                        <ExternalLink className="w-3.5 h-3.5" />
-                                      </a>
-                                    )}
-                                  </div>
-                                  <div className="flex items-center justify-between mt-1">
-                                    <span className="text-[11px] text-teal-600 dark:text-teal-400 font-medium">
-                                      {client.category}
-                                    </span>
-                                    <span className="text-[10px] text-gray-500 dark:text-gray-400 font-semibold group-hover:text-teal-500 transition-colors">
-                                      {isSelected ? "Close ▲" : "View UI/UX ▼"}
-                                    </span>
-                                  </div>
-                                </div>
-                              </div>
+                              {clients.map((client) => (
+                                <ClientLogoCard
+                                  key={`${copyIndex}-${client.id}`}
+                                  client={client}
+                                  isDuplicate={copyIndex === 1}
+                                  onSelect={setSelectedClient}
+                                />
+                              ))}
                             </div>
-                          );
-                        })}
+                          ))}
+                        </div>
                       </div>
                     </div>
 
-                    {/* Interactive UI/UX Client Details Showcase Card */}
-                    <AnimatePresence mode="wait">
-                      {activeClient && (
-                        <motion.div
-                          key={activeClient.id}
-                          initial={{ opacity: 0, height: 0, y: -10 }}
-                          animate={{ opacity: 1, height: "auto", y: 0 }}
-                          exit={{ opacity: 0, height: 0, y: -10 }}
-                          transition={{ duration: 0.4 }}
-                          className="mt-4 bg-gradient-to-br from-white to-gray-50 dark:from-gray-900 dark:to-gray-800/90 rounded-2xl p-6 border-2 border-teal-500/40 shadow-2xl relative overflow-hidden"
-                        >
-                          <div className={`absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${activeClient.gradient}`}></div>
-                          
-                          <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 relative z-10">
-                            <div className="flex-grow">
-                              <div className="flex items-center gap-3 mb-2">
-                                {activeClient.logo ? (
-                                  <div className="w-12 h-12 rounded-xl bg-white overflow-hidden flex items-center justify-center p-1 border border-gray-200 shadow-md flex-shrink-0">
-                                    <img src={activeClient.logo} alt={activeClient.name} className="w-full h-full object-contain rounded-lg" />
+                    {/* Client Company Popup Modal */}
+                    <Dialog
+                      open={Boolean(selectedClient)}
+                      onOpenChange={(open) => {
+                        if (!open) setSelectedClient(null);
+                      }}
+                    >
+                      <DialogContent className="p-0 overflow-hidden rounded-3xl border border-gray-200/80 dark:border-gray-800 bg-white dark:bg-gray-950 shadow-2xl sm:max-w-md [&>button]:top-4 [&>button]:right-4 [&>button]:z-20 [&>button]:w-8 [&>button]:h-8 [&>button]:rounded-full [&>button]:bg-black/25 [&>button]:hover:bg-black/45 [&>button]:text-white [&>button]:flex [&>button]:items-center [&>button]:justify-center [&>button]:opacity-100 [&>button]:backdrop-blur-md">
+                        {selectedClient && (
+                          <div>
+                            {/* Unique Branded Banner Header */}
+                            <div
+                              className={`relative h-28 bg-gradient-to-br ${selectedClient.gradient} overflow-hidden`}
+                            >
+                              <div
+                                className="absolute inset-0 opacity-20"
+                                style={{
+                                  backgroundImage:
+                                    "radial-gradient(circle at 1.5px 1.5px, white 1px, transparent 0)",
+                                  backgroundSize: "18px 18px",
+                                }}
+                              />
+                              <div className="absolute -bottom-10 -right-10 w-40 h-40 rounded-full bg-white/15 blur-2xl" />
+                              <div className="relative z-10 h-full flex items-start justify-start p-5">
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium text-white bg-black/20 backdrop-blur-md border border-white/25">
+                                  <Building2 className="w-3.5 h-3.5" />
+                                  {selectedClient.category}
+                                </span>
+                              </div>
+                            </div>
+
+                            {/* Overlapping Logo + Body */}
+                            <div className="px-6 pb-6">
+                              <div className="-mt-10 mb-4 relative z-10 inline-flex">
+                                {selectedClient.logo ? (
+                                  <div className="w-28 h-20 rounded-2xl bg-white p-2.5 flex items-center justify-center border border-gray-200/80 shadow-xl ring-4 ring-white dark:ring-gray-950">
+                                    <img
+                                      src={selectedClient.logo}
+                                      alt={`${selectedClient.name} logo`}
+                                      className="w-full h-full object-contain"
+                                    />
                                   </div>
                                 ) : (
-                                  <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${activeClient.gradient} flex items-center justify-center text-white font-bold text-sm shadow-md flex-shrink-0`}>
-                                    {activeClient.initials}
+                                  <div
+                                    className={`w-20 h-20 rounded-2xl bg-gradient-to-br ${selectedClient.gradient} flex items-center justify-center text-white font-bold text-xl tracking-wider shadow-xl ring-4 ring-white dark:ring-gray-950`}
+                                  >
+                                    {selectedClient.initials}
                                   </div>
                                 )}
-                                <div>
-                                  <div className="flex items-center gap-3">
-                                    <h3 className="text-2xl font-bold text-gray-900 dark:text-white font-['Poppins']">
-                                      {activeClient.name}
-                                    </h3>
-                                    {activeClient.url && (
-                                      <a
-                                        href={activeClient.url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1.5 px-3 py-1 bg-teal-500/10 hover:bg-teal-500/20 text-teal-600 dark:text-teal-400 rounded-lg text-xs font-semibold transition-colors border border-teal-500/20"
-                                      >
-                                        <ExternalLink className="w-3.5 h-3.5" />
-                                        Visit Website
-                                      </a>
-                                    )}
+                              </div>
+
+                              <DialogTitle className="text-2xl font-semibold text-gray-900 dark:text-white font-['Poppins'] mb-2">
+                                {selectedClient.name}
+                              </DialogTitle>
+
+                              <DialogDescription className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
+                                {selectedClient.info}
+                              </DialogDescription>
+
+                              {selectedClient.url ? (
+                                <a
+                                  href={selectedClient.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="group flex items-center justify-between gap-3 w-full p-3.5 rounded-2xl bg-gray-50 dark:bg-gray-900/90 border border-gray-200 dark:border-gray-800 hover:border-teal-500/60 dark:hover:border-teal-400/50 transition-all duration-300"
+                                >
+                                  <div className="min-w-0">
+                                    <div className="text-[11px] uppercase tracking-wider font-medium text-gray-500 dark:text-gray-400">
+                                      Official Website
+                                    </div>
+                                    <div className="text-sm font-medium text-teal-600 dark:text-teal-400 truncate">
+                                      {selectedClient.domain}
+                                    </div>
                                   </div>
-                                  <span className="text-xs font-semibold text-teal-600 dark:text-teal-400">
-                                    {activeClient.category}
+
+                                  <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-teal-500 to-cyan-500 group-hover:from-teal-600 group-hover:to-cyan-600 shadow-md flex-shrink-0 transition-all">
+                                    Visit Site
+                                    <ExternalLink className="w-3.5 h-3.5" />
+                                  </span>
+                                </a>
+                              ) : (
+                                <div className="flex items-center justify-between gap-3 w-full p-3.5 rounded-2xl bg-gray-50 dark:bg-gray-900/70 border border-gray-200 dark:border-gray-800">
+                                  <span className="text-xs text-gray-500 dark:text-gray-400">
+                                    Website link not publicly listed
                                   </span>
                                 </div>
-                              </div>
-
-                              <div className="mt-4">
-                                <h4 className="text-xs uppercase font-bold tracking-wider text-gray-400 dark:text-gray-500 mb-1">
-                                  UI/UX Design & Architecture Breakdown:
-                                </h4>
-                                <p className="text-sm text-gray-700 dark:text-gray-200 leading-relaxed font-normal">
-                                  {activeClient.description}
-                                </p>
-                              </div>
-                            </div>
-
-                            <div className="flex-shrink-0 md:max-w-xs w-full bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
-                              <h4 className="text-xs uppercase font-bold tracking-wider text-gray-400 dark:text-gray-500 mb-2">
-                                Key UI/UX Highlights:
-                              </h4>
-                              <div className="flex flex-col gap-2">
-                                {activeClient.tags.map((tag, tIdx) => (
-                                  <div
-                                    key={tIdx}
-                                    className="flex items-center gap-2 text-xs font-medium text-gray-800 dark:text-gray-200"
-                                  >
-                                    <span className="w-2 h-2 rounded-full bg-teal-500 flex-shrink-0"></span>
-                                    {tag}
-                                  </div>
-                                ))}
-                              </div>
+                              )}
                             </div>
                           </div>
-
-                          <div className="mt-4 pt-3 border-t border-gray-200 dark:border-gray-700/60 flex justify-end">
-                            <button
-                              onClick={() => setActiveClient(null)}
-                              className="text-xs font-semibold text-gray-500 hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
-                            >
-                              ✕ Close Details
-                            </button>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </motion.div>
+                        )}
+                      </DialogContent>
+                    </Dialog>
+                  </motion.section>
                 </motion.div>
               </motion.div>
             </AnimatePresence>
